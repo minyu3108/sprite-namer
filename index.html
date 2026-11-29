@@ -942,6 +942,43 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
 
 /* journal: the header rule stops before the theme buttons instead of running through them */
 :root[data-style="journal"] .wrap::before{margin-right:100px}
+
+/* editor style: the layer list is written as code that follows the group's 單選/多選 and 固定/版本/差分 (checked layers only matter for 固定; for 版本/差分 they only pick the preview) */
+:root[data-style="editor"] #cmpGroups .clayers{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+:root[data-style="editor"] #cmpGroups .clayers::before,:root[data-style="editor"] #cmpGroups .clayers::after{color:var(--kw);white-space:pre-wrap;line-height:19px}
+:root[data-style="editor"] #cmpGroups .clayers::after{color:var(--ink)}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"][data-mode="single"]::before{content:"switch (\"" attr(data-gname) "\") {   // 固定・單選：只用勾選的那一個"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"][data-mode="single"]::after{content:"}"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"][data-mode="multi"]::before{content:"const " attr(data-gname) " = [   // 固定・多選：勾選的全部疊上去"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"][data-mode="multi"]::after{content:"];"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="version"][data-mode="single"]::before{content:"for (const 版本 of [   // \"" attr(data-gname) "\"．版本・單選：每個圖層各出一個版本，共 " attr(data-cnt) " 種"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="item"][data-mode="single"]::before{content:"for (const 差分 of [   // \"" attr(data-gname) "\"．差分・單選：每個圖層各出一張，共 " attr(data-cnt) " 種"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="version"][data-mode="multi"]::before{content:"for (const 版本 of 所有組合([   // \"" attr(data-gname) "\"．版本・多選：每種勾法各出一個版本，共 " attr(data-cnt) " 種"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="item"][data-mode="multi"]::before{content:"for (const 差分 of 所有組合([   // \"" attr(data-gname) "\"．差分・多選：每種勾法各出一張，共 " attr(data-cnt) " 種"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="version"][data-mode="single"]::after,:root[data-style="editor"] #cmpGroups .clayers[data-role="item"][data-mode="single"]::after{content:"]) 輸出(); // 勾選只影響預覽"}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="version"][data-mode="multi"]::after,:root[data-style="editor"] #cmpGroups .clayers[data-role="item"][data-mode="multi"]::after{content:"])) 輸出(); // 勾選只影響預覽"}
+:root[data-style="editor"] #cmpGroups .clrow,:root[data-style="editor"] #cmpGroups .clnone{padding:2px 0 2px 2ch;gap:0;line-height:19px}
+:root[data-style="editor"] #cmpGroups .clrow .grip{order:0;padding:0 2px;font-size:13px}
+:root[data-style="editor"] #cmpGroups .clsel{order:1;appearance:none;-webkit-appearance:none;width:3ch;height:19px;margin:0;border:0;background:none;cursor:pointer;flex:none;font:14px/19px var(--mono);text-align:center}
+:root[data-style="editor"] #cmpGroups .clsel::before{content:"";color:var(--cm)}
+:root[data-style="editor"] #cmpGroups .clsel:checked::before{content:"\25B8";color:var(--kw)}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"] .clsel:not(:checked)::before{content:"//"}
+:root[data-style="editor"] #cmpGroups .clrow .clth{order:2;width:28px;height:28px;margin:0 8px 0 2px}
+:root[data-style="editor"] #cmpGroups .clrow::before{order:3;white-space:pre;color:var(--kw);flex:none}
+:root[data-style="editor"] #cmpGroups .clrow::after{order:5;color:var(--ink);flex:none}
+:root[data-style="editor"] #cmpGroups .clrow::before{content:"\""}
+:root[data-style="editor"] #cmpGroups .clrow::after{content:"\","}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"][data-mode="single"] .clrow::before{content:"case \""}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"][data-mode="single"] .clrow::after{content:"\":"}
+:root[data-style="editor"] #cmpGroups .clrow .clname{order:4;flex:0 1 auto;min-width:4ch;field-sizing:content}
+:root[data-style="editor"] #cmpGroups .clrow .clwarn{order:6}
+:root[data-style="editor"] #cmpGroups .clrow .clmul{order:7;margin-left:auto}
+:root[data-style="editor"] #cmpGroups .clrow .lx{order:8;margin-left:6px}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"] .clrow:has(.clsel:not(:checked)) .clname,:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"] .clrow:has(.clsel:not(:checked))::before,:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"] .clrow:has(.clsel:not(:checked))::after{color:var(--cm)}
+:root[data-style="editor"] #cmpGroups .clnone::before{order:3;content:"null,";white-space:pre;color:var(--kw);flex:none}
+:root[data-style="editor"] #cmpGroups .clayers[data-role="fixed"] .clnone::before{content:"default:"}
+:root[data-style="editor"] #cmpGroups .clnone span{order:4;color:var(--cm);margin-left:1ch}
+:root[data-style="editor"] .cgsum::before{content:"// "}
 </style>
 </head>
 <body>
@@ -2276,6 +2313,7 @@ function groupEl(g){
   el.querySelector('.cgrole').value=g.role;
   el.querySelector('.cgblend').value=groupBlend(g);
   const lc=el.querySelector('.clayers'),d=cmpDims();
+  lc.dataset.gname=g.name||'未命名';lc.dataset.role=g.role;lc.dataset.mode=g.mode;lc.dataset.cnt=g.mode==='single'?g.layers.length+(noneOf(g)?1:0):Math.pow(2,g.layers.length);
   if(g.layers.length){
     const tc=document.createElement('div');tc.className='tcap';tc.textContent='這一組的圖層，勾選的會被疊進成品。';lc.appendChild(tc);
     const h=document.createElement('div');h.className='clhead';h.setAttribute('aria-hidden','true');
@@ -2427,7 +2465,7 @@ cmp.groups.addEventListener('input',e=>{
   const row=e.target.closest('.clrow'),grp=e.target.closest('.cgroup');if(!grp)return;
   const g=comp.groups.find(x=>x.id===grp.dataset.id);if(!g)return;
   if(e.target.closest('.cgadv')){readAuto(grp,g);return;}
-  if(e.target.classList.contains('cgname')){g.name=e.target.value;renderPlan();}
+  if(e.target.classList.contains('cgname')){g.name=e.target.value;const lc=e.target.closest('.cgroup').querySelector('.clayers');if(lc)lc.dataset.gname=g.name||'未命名';renderPlan();}
   else if(e.target.classList.contains('clname')&&row){const l=g.layers.find(x=>x.id===row.dataset.id);if(l){l.name=e.target.value;renderPlan();}}
 });
 cmp.groups.addEventListener('change',e=>{
@@ -2440,7 +2478,7 @@ cmp.groups.addEventListener('change',e=>{
     g.mode=m;renderComp();
   }else if(e.target.classList.contains('cgrole')){g.role=e.target.value;renderComp();}
   else if(e.target.classList.contains('cgblend')){const v=e.target.value==='multiply'?'multiply':'normal';g.layers.forEach(l=>{l.blend=v;});renderComp();}
-  else if(e.target.classList.contains('cgnonecb')){g.none=e.target.checked;renderPlan();}
+  else if(e.target.classList.contains('cgnonecb')){g.none=e.target.checked;const lc=e.target.closest('.cgroup').querySelector('.clayers');if(lc&&g.mode==='single')lc.dataset.cnt=g.layers.length+(noneOf(g)?1:0);renderPlan();}
   else if(e.target.closest('.cgadv')){readAuto(grp,g);}
   else if(e.target.classList.contains('clsel')){
     if(g.mode==='single')g.sel=e.target.value||null;
