@@ -715,233 +715,233 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
 :root[data-style="room"] .btn.rainbow,:root[data-style="room"] .btn.rainbow:hover{background:linear-gradient(90deg,#ff8a8a,#ffc46b,#f6f07a,#8fe3a0,#7cc8ff,#a99bff,#e79bff,#ff8a8a);background-size:200% 100%;color:#1b1230;border:0;box-shadow:none;padding:5px 12px;text-decoration:none;font:700 14px/1.3 inherit;text-transform:none}
 :root:is([data-style="editor"],[data-style="promax"]) .btn.rainbow,:root:is([data-style="editor"],[data-style="promax"]) .btn.rainbow:hover{background:linear-gradient(90deg,#ff8a8a,#ffc46b,#f6f07a,#8fe3a0,#7cc8ff,#a99bff,#e79bff,#ff8a8a);background-size:200% 100%;color:#1b1230;border:0;box-shadow:none;padding:5px 12px;text-decoration:none;font:700 14px/1.3 inherit;text-transform:none}
 /* ===== journal style: a paper opened in a PDF viewer, with a grad student's marks on it ===== */
-:root[data-style="journal"]{--bg:#ffffff;--panel:#ffffff;--ink:#1a1a1a;--muted:#5a5a5a;--line:#cfcfcf;--accent:#1a5fb4;--accent-ink:#ffffff;--warn:#8a4b00;--warn-bg:#fdf1d6;--ring:rgba(26,95,180,.3);--glow:none;--chip-s:15%;--chip-l-bg:93%;--chip-l-ink:26%;--viewer:#525659;--hl:#fff27a;--pen:#d0342c;--note:#fff6a8;--note-ink:#3b3200;--r-ctl:0px;--r-card:0px;--r-panel:0px}
-@media (prefers-color-scheme:dark){:root[data-style="journal"]:not([data-theme="light"]){--bg:#1f1f1f;--panel:#1f1f1f;--ink:#dedede;--muted:#9c9c9c;--line:#3e3e3e;--accent:#86b4ff;--accent-ink:#0b1a33;--warn:#e8bd68;--warn-bg:#3a2f1a;--ring:rgba(134,180,255,.35);--glow:none;--chip-s:15%;--chip-l-bg:24%;--chip-l-ink:86%;--viewer:#2b2b2b;--hl:rgba(255,230,60,.32);--pen:#ff6f61;--note:#5a5220;--note-ink:#fff6c8;}}
-:root[data-style="journal"][data-theme="dark"]{--bg:#1f1f1f;--panel:#1f1f1f;--ink:#dedede;--muted:#9c9c9c;--line:#3e3e3e;--accent:#86b4ff;--accent-ink:#0b1a33;--warn:#e8bd68;--warn-bg:#3a2f1a;--ring:rgba(134,180,255,.35);--glow:none;--chip-s:15%;--chip-l-bg:24%;--chip-l-ink:86%;--viewer:#2b2b2b;--hl:rgba(255,230,60,.32);--pen:#ff6f61;--note:#5a5220;--note-ink:#fff6c8;}
-:root[data-style="journal"] body{background-color:var(--viewer);font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L","Noto Serif TC","Songti TC","PMingLiU",serif;font-size:15.5px;line-height:1.6;padding-bottom:40px}
-:root[data-style="journal"] input,:root[data-style="journal"] select,:root[data-style="journal"] textarea,:root[data-style="journal"] button{font-family:inherit}
-:root[data-style="journal"] .wrap{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.35);margin:28px auto 40px;padding:40px 60px 64px 236px;gap:18px;counter-reset:ref fig tbl}
-:root[data-style="journal"] .wrap::before{content:"Sprite Namer 2026, 1, 3108";font-style:italic;font-size:12px;border-bottom:1px solid var(--ink);padding-bottom:6px;margin:0 0 6px -176px;color:var(--ink)}
-:root[data-style="journal"] .wrap::after{content:"\2714  check for updates\A\A Received: 11 July 2026\A Revised: 18 August 2026\A Revised: 2 October 2026\A Revised: 20 November 2026\A Accepted: 27 November 2026\A Published: 28 November 2026\A\A Citation: 研究生; 學長; 指導教授. 立繪差分之批量命名與圖層合成. Sprite Namer 2026, 1, 3108.\A\A Copyright: \00A9  2026 by the authors. Submitted for possible open access publication under the terms of the CC BY 4.0 license.";white-space:pre-wrap;position:absolute;left:60px;top:470px;width:150px;font-size:11px;line-height:1.55;color:var(--ink);pointer-events:none}
-:root[data-style="journal"] header{display:flex;flex-direction:column}
-:root[data-style="journal"] header>h1{order:1}
-:root[data-style="journal"] header::after{order:2;content:"\B9  某大學 某工程學系 我也不知道在做什麼的實驗室（座位在冷氣出風口正下方）\A\B2  同上，但有獨立辦公室\A *  Correspondence: 凌晨三點仍在線上";white-space:pre-line;font-size:12.5px;line-height:1.6;margin-top:12px;color:var(--ink)}
-:root[data-style="journal"] header>.sub{order:3}
-:root[data-style="journal"] header>.seg{order:4}
-:root[data-style="journal"] h1{font-weight:700;font-size:28px;line-height:1.25;color:var(--ink);margin-left:-176px;letter-spacing:0}
-:root[data-style="journal"] h1::before{content:"Article";display:block;font-style:italic;font-weight:400;font-size:15px;margin-bottom:6px}
-:root[data-style="journal"] h1::after{content:"研究生 \B9 ,*, 學長 \B9 , 指導教授 \B2";display:block;font-size:14.5px;font-weight:700;margin-top:12px}
-:root[data-style="journal"] .sub{text-align:justify;font-size:15px;color:var(--ink);margin-top:16px}
-:root[data-style="journal"] .sub::before{content:"Abstract";display:block;font-weight:700;margin-bottom:4px}
-:root[data-style="journal"] .seg{display:block;border:0;background:none;box-shadow:none;border-radius:0;margin-top:10px;font-size:15px;overflow:visible}
-:root[data-style="journal"] .seg::before{content:"Keywords: ";font-weight:700}
-:root[data-style="journal"] .segb{display:inline;background:none;border:0;border-radius:0;padding:0;min-height:0;color:var(--ink);font:inherit;cursor:pointer;box-shadow:none}
-:root[data-style="journal"] .segb+.segb{position:relative;margin-left:12px}
-:root[data-style="journal"] .segb+.segb::before{content:";";position:absolute;left:-9px;top:50%;transform:translateY(-50%);font-weight:400;color:var(--ink)}
-:root[data-style="journal"] .segb:hover{background:none;text-decoration:underline}
-:root[data-style="journal"] .segb.on{background:none;outline:2px solid var(--ink);outline-offset:-2px;color:var(--ink);font-weight:700}
-:root[data-style="journal"] .toolbtns{top:34px;right:20px}
-:root[data-style="journal"] .themebtn{background:none;border:0;box-shadow:none;color:var(--muted)}
-:root[data-style="journal"] .themebtn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);border:0}
-:root[data-style="journal"] .vbar{background:var(--bg);border-bottom:1px solid var(--line);margin:0 -60px 0 -236px;padding:6px 60px 6px 236px}
-:root[data-style="journal"] .vlabel{font-weight:700}
-:root[data-style="journal"] .tab{background:none;border:0;border-radius:0;padding:3px 6px;color:var(--accent);box-shadow:none}
-:root[data-style="journal"] .tab:not(.on):hover{background:none;text-decoration:underline}
-:root[data-style="journal"] .tab.on{background:none;outline:2px solid var(--ink);outline-offset:-2px;color:var(--ink);font-weight:700;border:0}
-:root[data-style="journal"] .panel{position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:10px}
-:root[data-style="journal"] h2{font-size:17px;font-weight:700;color:var(--ink);border:0}
-:root[data-style="journal"] .step{background:none;border:0;color:var(--ink);width:auto;height:auto;font:inherit;margin-right:6px;border-radius:0}
-:root[data-style="journal"] .step::after{content:"."}
-:root[data-style="journal"] p.hint{position:relative;font-size:14.5px;color:var(--ink);text-align:justify;text-indent:1.5em}
-:root[data-style="journal"] .hint{color:var(--ink)}
-:root[data-style="journal"] .btn{background:none;border:0;border-radius:0;box-shadow:none;min-height:0;padding:2px 3px;color:var(--accent);font-weight:400}
-:root[data-style="journal"] .btn:hover{background:none;border:0;text-decoration:underline}
-:root[data-style="journal"] .btn[disabled]{color:var(--muted)}
-:root[data-style="journal"] .btn.primary{border:1px solid var(--ink);color:var(--ink);padding:4px 12px;font-weight:700;background:none}
-:root[data-style="journal"] .btn.primary:hover{background:none;border:1px solid var(--ink);outline:2px solid var(--ink);outline-offset:-3px;text-decoration:none}
-:root[data-style="journal"] .btn.warn{color:var(--pen)}
-:root[data-style="journal"] label.f{color:var(--ink);font-style:italic}
-:root[data-style="journal"] input[type=text],:root[data-style="journal"] input[type=number],:root[data-style="journal"] select{background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;box-shadow:none;padding:3px 2px;min-height:0;color:var(--ink)}
-:root[data-style="journal"] textarea{background:transparent;border:1px solid var(--line);border-radius:0}
-:root[data-style="journal"] input[type=text]:focus,:root[data-style="journal"] input[type=number]:focus,:root[data-style="journal"] select:focus,:root[data-style="journal"] textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;box-shadow:none;background:none}
-:root[data-style="journal"] select option{background:var(--bg);color:var(--ink)}
-:root[data-style="journal"] input[type=checkbox],:root[data-style="journal"] input[type=radio],:root[data-style="journal"] input[type=range]{accent-color:var(--ink)}
-:root[data-style="journal"] .card{border:0;border-radius:0;box-shadow:none;background:none;counter-increment:fig}
-:root[data-style="journal"] .ctop{background:none;border:0}
-:root[data-style="journal"] .cname{text-align:center;font-family:inherit;font-size:12.5px}
-:root[data-style="journal"] .cname::before{content:"Figure " counter(fig) ". ";font-weight:700}
-:root[data-style="journal"] .notice{background:none;border:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);border-radius:0;padding:8px 4px;font-size:14px;counter-increment:tbl}
-:root[data-style="journal"] .notice:not(:empty)::before{content:"TABLE " counter(tbl,upper-roman) ". ";font-weight:700}
-:root[data-style="journal"] .tokens,:root[data-style="journal"] .howto{background:none;border:1px solid var(--ink);border-radius:0}
-:root[data-style="journal"] .preview,:root[data-style="journal"] .mname{background:none;border:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);border-radius:0}
-:root[data-style="journal"] .chip{border-radius:0}
-:root[data-style="journal"] .cside,:root[data-style="journal"] .cdetail{background:none;border:0;border-radius:0;box-shadow:none}
-:root[data-style="journal"] .cside{border-right:1px solid var(--line)}
-:root[data-style="journal"] .sitem{border-radius:0;border:0}
-:root[data-style="journal"] .sitem.on{background:none;border:0;outline:2px solid var(--ink);outline-offset:-2px}
-:root[data-style="journal"] .clrow,:root[data-style="journal"] .clnone,:root[data-style="journal"] .cmbrow{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
-:root[data-style="journal"] .faq{counter-reset:faq}
-:root[data-style="journal"] .faq h2{font-size:0}
-:root[data-style="journal"] .faq h2::before{content:"References";font-size:17px}
-:root[data-style="journal"] .faq h2::after{content:"（常見問題）";font-size:13px;font-weight:400;margin-left:6px}
-:root[data-style="journal"] .faq details{counter-increment:faq;scroll-margin:80px}
-:root[data-style="journal"] .faq summary::after{content:" Sprite Namer, 1(" counter(faq) "), 3108.";font-weight:400;font-style:italic;color:var(--ink)}
-:root[data-style="journal"] .faq summary{list-style:none}
-:root[data-style="journal"] .faq summary::-webkit-details-marker{display:none}
-:root[data-style="journal"] .faq summary::before{content:"[" counter(faq) "] " attr(data-ref);color:var(--ink);font-weight:400;margin-right:0}
-:root[data-style="journal"] .faq details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
-:root[data-style="journal"] .faq details:first-of-type{position:relative}
-:root[data-style="journal"] .faq details:first-of-type::after{content:"\2190  2019 太舊了，請更新";position:absolute;right:4px;top:12px;color:var(--pen);font:400 14px/1 "Segoe Print","Bradley Hand","Comic Sans MS","Kaiti TC","KaiTi",cursive;transform:rotate(-2deg);pointer-events:none}
-@media (max-width:760px){:root[data-style="journal"] .faq details:first-of-type::after{display:none}}
-:root[data-style="journal"] .mbox{border-radius:0;border:0;background:var(--bg);box-shadow:0 8px 34px rgba(0,0,0,.5)}
-:root[data-style="journal"] .foot{text-align:left;color:var(--ink);font-size:13px;border-top:1px solid var(--ink);padding-top:10px}
-:root[data-style="journal"] .foot::before{content:"Supplementary Materials";display:block;font-weight:700;font-size:16px;margin-bottom:6px}
-:root[data-style="journal"] .foot a{color:var(--accent)}
-:root[data-style="journal"] #viewNamer>.panel:nth-of-type(2)>p.hint:first-of-type{text-decoration:underline wavy var(--pen);text-decoration-thickness:1px;text-underline-offset:5px}
-:root[data-style="journal"] #viewNamer>.panel:nth-of-type(2)>p.hint:first-of-type::before{content:"??";position:absolute;left:-58px;top:-4px;text-indent:0;color:var(--pen);font:700 20px/1 "Segoe Print","Bradley Hand","Comic Sans MS","Kaiti TC","KaiTi",cursive;transform:rotate(-10deg)}
-:root[data-style="journal"] #viewNamer>.panel:nth-of-type(3)::after{content:"\270E  Reviewer #2\A 作者應與更多 baseline 比較，並補充消融實驗（ablation study）。此外，第 3 節的格式設定不夠直覺。";white-space:pre-line;position:absolute;left:-176px;top:0;width:128px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid #8a5fc4;font:12px/1.5 system-ui,"Noto Sans TC",sans-serif;padding:8px 10px 10px;box-shadow:0 1px 4px rgba(0,0,0,.18);transform:none;pointer-events:none;z-index:3}
-:root[data-style="journal"] #viewNamer>.panel:nth-of-type(4) h2::after{content:"  \2190  明天 meeting 前要做完";font:400 14px/1 "Segoe Print","Bradley Hand","Comic Sans MS","Kaiti TC","KaiTi",cursive;color:var(--pen);margin-left:10px}
-:root[data-style="journal"] body::after{content:"立繪差分命名器_final_v3_真的final_改.pdf                    3 / 40     |     \2212    100%    +";white-space:pre;position:fixed;left:0;right:0;bottom:0;height:36px;line-height:36px;padding:0 16px;background:#323639;color:#f1f1f1;font:13px/36px system-ui,"Noto Sans TC",sans-serif;z-index:40;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
-:root[data-style="journal"] .stylemenu{border-radius:2px;font-family:system-ui,"Noto Sans TC",sans-serif}
-:root[data-style="journal"] body.wide .wrap,:root[data-style="journal"] .wrap:has(#viewComp:not([hidden])){padding:40px 48px 64px}
-:root[data-style="journal"] .wrap:has(#viewComp:not([hidden]))::before,:root[data-style="journal"] .wrap:has(#viewComp:not([hidden])) h1{margin-left:0}
-:root[data-style="journal"] .wrap:has(#viewComp:not([hidden]))::after{display:none}
-:root[data-style="journal"] .wrap:has(#viewComp:not([hidden])) .vbar{margin:0 -48px;padding:6px 48px}
-@media (max-width:1000px){:root[data-style="journal"] .wrap{padding:32px 32px 56px} :root[data-style="journal"] .wrap::before,:root[data-style="journal"] h1{margin-left:0} :root[data-style="journal"] .wrap::after,:root[data-style="journal"] #viewNamer>.panel:nth-of-type(3)::after,:root[data-style="journal"] #viewNamer>.panel:nth-of-type(2)>p.hint:first-of-type::before{display:none} :root[data-style="journal"] .vbar{margin:0 -32px;padding:6px 32px}}
-@media (max-width:600px){:root[data-style="journal"] .wrap{margin:0;padding:24px 16px 56px;box-shadow:none} :root[data-style="journal"] .vbar{margin:0 -16px;padding:6px 16px} :root[data-style="journal"] body::after{content:"final_v3_真的final_改.pdf    3 / 40"}}
-:root[data-style="journal"] .clayers{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-:root[data-style="journal"] .segb+.segb::before{background:var(--bg)}
-:root[data-style="journal"] .btn.rainbow,:root[data-style="journal"] .btn.rainbow:hover{background:linear-gradient(90deg,#ff8a8a,#ffc46b,#f6f07a,#8fe3a0,#7cc8ff,#a99bff,#e79bff,#ff8a8a);background-size:200% 100%;color:#1b1230;border:0;padding:5px 12px;text-decoration:none;font-weight:700}
+:root:is([data-style="journal"],[data-style="jpromax"]){--bg:#ffffff;--panel:#ffffff;--ink:#1a1a1a;--muted:#5a5a5a;--line:#cfcfcf;--accent:#1a5fb4;--accent-ink:#ffffff;--warn:#8a4b00;--warn-bg:#fdf1d6;--ring:rgba(26,95,180,.3);--glow:none;--chip-s:15%;--chip-l-bg:93%;--chip-l-ink:26%;--viewer:#525659;--hl:#fff27a;--pen:#d0342c;--note:#fff6a8;--note-ink:#3b3200;--r-ctl:0px;--r-card:0px;--r-panel:0px}
+@media (prefers-color-scheme:dark){:root:is([data-style="journal"],[data-style="jpromax"]):not([data-theme="light"]){--bg:#1f1f1f;--panel:#1f1f1f;--ink:#dedede;--muted:#9c9c9c;--line:#3e3e3e;--accent:#86b4ff;--accent-ink:#0b1a33;--warn:#e8bd68;--warn-bg:#3a2f1a;--ring:rgba(134,180,255,.35);--glow:none;--chip-s:15%;--chip-l-bg:24%;--chip-l-ink:86%;--viewer:#2b2b2b;--hl:rgba(255,230,60,.32);--pen:#ff6f61;--note:#5a5220;--note-ink:#fff6c8;}}
+:root:is([data-style="journal"],[data-style="jpromax"])[data-theme="dark"]{--bg:#1f1f1f;--panel:#1f1f1f;--ink:#dedede;--muted:#9c9c9c;--line:#3e3e3e;--accent:#86b4ff;--accent-ink:#0b1a33;--warn:#e8bd68;--warn-bg:#3a2f1a;--ring:rgba(134,180,255,.35);--glow:none;--chip-s:15%;--chip-l-bg:24%;--chip-l-ink:86%;--viewer:#2b2b2b;--hl:rgba(255,230,60,.32);--pen:#ff6f61;--note:#5a5220;--note-ink:#fff6c8;}
+:root:is([data-style="journal"],[data-style="jpromax"]) body{background-color:var(--viewer);font-family:"Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L","Noto Serif TC","Songti TC","PMingLiU",serif;font-size:15.5px;line-height:1.6;padding-bottom:40px}
+:root:is([data-style="journal"],[data-style="jpromax"]) input,:root:is([data-style="journal"],[data-style="jpromax"]) select,:root:is([data-style="journal"],[data-style="jpromax"]) textarea,:root:is([data-style="journal"],[data-style="jpromax"]) button{font-family:inherit}
+:root:is([data-style="journal"],[data-style="jpromax"]) .wrap{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.3),0 8px 26px rgba(0,0,0,.35);margin:28px auto 40px;padding:40px 60px 64px 236px;gap:18px;counter-reset:ref fig tbl}
+:root:is([data-style="journal"],[data-style="jpromax"]) .wrap::before{content:"Sprite Namer 2026, 1, 3108";font-style:italic;font-size:12px;border-bottom:1px solid var(--ink);padding-bottom:6px;margin:0 0 6px -176px;color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .wrap::after{content:"\2714  check for updates\A\A Received: 11 July 2026\A Revised: 18 August 2026\A Revised: 2 October 2026\A Revised: 20 November 2026\A Accepted: 27 November 2026\A Published: 28 November 2026\A\A Citation: 研究生; 學長; 指導教授. 立繪差分之批量命名與圖層合成. Sprite Namer 2026, 1, 3108.\A\A Copyright: \00A9  2026 by the authors. Submitted for possible open access publication under the terms of the CC BY 4.0 license.";white-space:pre-wrap;position:absolute;left:60px;top:470px;width:150px;font-size:11px;line-height:1.55;color:var(--ink);pointer-events:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) header{display:flex;flex-direction:column}
+:root:is([data-style="journal"],[data-style="jpromax"]) header>h1{order:1}
+:root:is([data-style="journal"],[data-style="jpromax"]) header::after{order:2;content:"\B9  某大學 某工程學系 我也不知道在做什麼的實驗室（座位在冷氣出風口正下方）\A\B2  同上，但有獨立辦公室\A *  Correspondence: 凌晨三點仍在線上";white-space:pre-line;font-size:12.5px;line-height:1.6;margin-top:12px;color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) header>.sub{order:3}
+:root:is([data-style="journal"],[data-style="jpromax"]) header>.seg{order:4}
+:root:is([data-style="journal"],[data-style="jpromax"]) h1{font-weight:700;font-size:28px;line-height:1.25;color:var(--ink);margin-left:-176px;letter-spacing:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) h1::before{content:"Article";display:block;font-style:italic;font-weight:400;font-size:15px;margin-bottom:6px}
+:root:is([data-style="journal"],[data-style="jpromax"]) h1::after{content:"研究生 \B9 ,*, 學長 \B9 , 指導教授 \B2";display:block;font-size:14.5px;font-weight:700;margin-top:12px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .sub{text-align:justify;font-size:15px;color:var(--ink);margin-top:16px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .sub::before{content:"Abstract";display:block;font-weight:700;margin-bottom:4px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .seg{display:block;border:0;background:none;box-shadow:none;border-radius:0;margin-top:10px;font-size:15px;overflow:visible}
+:root:is([data-style="journal"],[data-style="jpromax"]) .seg::before{content:"Keywords: ";font-weight:700}
+:root:is([data-style="journal"],[data-style="jpromax"]) .segb{display:inline;background:none;border:0;border-radius:0;padding:0;min-height:0;color:var(--ink);font:inherit;cursor:pointer;box-shadow:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .segb+.segb{position:relative;margin-left:12px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .segb+.segb::before{content:";";position:absolute;left:-9px;top:50%;transform:translateY(-50%);font-weight:400;color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .segb:hover{background:none;text-decoration:underline}
+:root:is([data-style="journal"],[data-style="jpromax"]) .segb.on{background:none;outline:2px solid var(--ink);outline-offset:-2px;color:var(--ink);font-weight:700}
+:root:is([data-style="journal"],[data-style="jpromax"]) .toolbtns{top:34px;right:20px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .themebtn{background:none;border:0;box-shadow:none;color:var(--muted)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .themebtn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);border:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .vbar{background:var(--bg);border-bottom:1px solid var(--line);margin:0 -60px 0 -236px;padding:6px 60px 6px 236px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .vlabel{font-weight:700}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tab{background:none;border:0;border-radius:0;padding:3px 6px;color:var(--accent);box-shadow:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tab:not(.on):hover{background:none;text-decoration:underline}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tab.on{background:none;outline:2px solid var(--ink);outline-offset:-2px;color:var(--ink);font-weight:700;border:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .panel{position:relative;background:none;border:0;border-radius:0;box-shadow:none;padding:0;gap:10px}
+:root:is([data-style="journal"],[data-style="jpromax"]) h2{font-size:17px;font-weight:700;color:var(--ink);border:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .step{background:none;border:0;color:var(--ink);width:auto;height:auto;font:inherit;margin-right:6px;border-radius:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .step::after{content:"."}
+:root:is([data-style="journal"],[data-style="jpromax"]) p.hint{position:relative;font-size:14.5px;color:var(--ink);text-align:justify;text-indent:1.5em}
+:root:is([data-style="journal"],[data-style="jpromax"]) .hint{color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .btn{background:none;border:0;border-radius:0;box-shadow:none;min-height:0;padding:2px 3px;color:var(--accent);font-weight:400}
+:root:is([data-style="journal"],[data-style="jpromax"]) .btn:hover{background:none;border:0;text-decoration:underline}
+:root:is([data-style="journal"],[data-style="jpromax"]) .btn[disabled]{color:var(--muted)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .btn.primary{border:1px solid var(--ink);color:var(--ink);padding:4px 12px;font-weight:700;background:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .btn.primary:hover{background:none;border:1px solid var(--ink);outline:2px solid var(--ink);outline-offset:-3px;text-decoration:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .btn.warn{color:var(--pen)}
+:root:is([data-style="journal"],[data-style="jpromax"]) label.f{color:var(--ink);font-style:italic}
+:root:is([data-style="journal"],[data-style="jpromax"]) input[type=text],:root:is([data-style="journal"],[data-style="jpromax"]) input[type=number],:root:is([data-style="journal"],[data-style="jpromax"]) select{background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;box-shadow:none;padding:3px 2px;min-height:0;color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) textarea{background:transparent;border:1px solid var(--line);border-radius:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) input[type=text]:focus,:root:is([data-style="journal"],[data-style="jpromax"]) input[type=number]:focus,:root:is([data-style="journal"],[data-style="jpromax"]) select:focus,:root:is([data-style="journal"],[data-style="jpromax"]) textarea:focus{outline:2px solid var(--ink);outline-offset:-1px;box-shadow:none;background:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) select option{background:var(--bg);color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) input[type=checkbox],:root:is([data-style="journal"],[data-style="jpromax"]) input[type=radio],:root:is([data-style="journal"],[data-style="jpromax"]) input[type=range]{accent-color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .card{border:0;border-radius:0;box-shadow:none;background:none;counter-increment:fig}
+:root:is([data-style="journal"],[data-style="jpromax"]) .ctop{background:none;border:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cname{text-align:center;font-family:inherit;font-size:12.5px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cname::before{content:"Figure " counter(fig) ". ";font-weight:700}
+:root:is([data-style="journal"],[data-style="jpromax"]) .notice{background:none;border:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);border-radius:0;padding:8px 4px;font-size:14px;counter-increment:tbl}
+:root:is([data-style="journal"],[data-style="jpromax"]) .notice:not(:empty)::before{content:"TABLE " counter(tbl,upper-roman) ". ";font-weight:700}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens,:root:is([data-style="journal"],[data-style="jpromax"]) .howto{background:none;border:1px solid var(--ink);border-radius:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .preview,:root:is([data-style="journal"],[data-style="jpromax"]) .mname{background:none;border:0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);border-radius:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .chip{border-radius:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cside,:root:is([data-style="journal"],[data-style="jpromax"]) .cdetail{background:none;border:0;border-radius:0;box-shadow:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cside{border-right:1px solid var(--line)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .sitem{border-radius:0;border:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .sitem.on{background:none;border:0;outline:2px solid var(--ink);outline-offset:-2px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .clrow,:root:is([data-style="journal"],[data-style="jpromax"]) .clnone,:root:is([data-style="journal"],[data-style="jpromax"]) .cmbrow{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq{counter-reset:faq}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq h2{font-size:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq h2::before{content:"References";font-size:17px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq h2::after{content:"（常見問題）";font-size:13px;font-weight:400;margin-left:6px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq details{counter-increment:faq;scroll-margin:80px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq summary::after{content:" Sprite Namer, 1(" counter(faq) "), 3108.";font-weight:400;font-style:italic;color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq summary{list-style:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq summary::-webkit-details-marker{display:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq summary::before{content:"[" counter(faq) "] " attr(data-ref);color:var(--ink);font-weight:400;margin-right:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq details:first-of-type{position:relative}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq details:first-of-type::after{content:"\2190  2019 太舊了，請更新";position:absolute;right:4px;top:12px;color:var(--pen);font:400 14px/1 "Segoe Print","Bradley Hand","Comic Sans MS","Kaiti TC","KaiTi",cursive;transform:rotate(-2deg);pointer-events:none}
+@media (max-width:760px){:root:is([data-style="journal"],[data-style="jpromax"]) .faq details:first-of-type::after{display:none}}
+:root:is([data-style="journal"],[data-style="jpromax"]) .mbox{border-radius:0;border:0;background:var(--bg);box-shadow:0 8px 34px rgba(0,0,0,.5)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .foot{text-align:left;color:var(--ink);font-size:13px;border-top:1px solid var(--ink);padding-top:10px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .foot::before{content:"Supplementary Materials";display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .foot a{color:var(--accent)}
+:root:is([data-style="journal"],[data-style="jpromax"]) #viewNamer>.panel:nth-of-type(2)>p.hint:first-of-type{text-decoration:underline wavy var(--pen);text-decoration-thickness:1px;text-underline-offset:5px}
+:root:is([data-style="journal"],[data-style="jpromax"]) #viewNamer>.panel:nth-of-type(2)>p.hint:first-of-type::before{content:"??";position:absolute;left:-58px;top:-4px;text-indent:0;color:var(--pen);font:700 20px/1 "Segoe Print","Bradley Hand","Comic Sans MS","Kaiti TC","KaiTi",cursive;transform:rotate(-10deg)}
+:root:is([data-style="journal"],[data-style="jpromax"]) #viewNamer>.panel:nth-of-type(3)::after{content:"\270E  Reviewer #2\A 作者應與更多 baseline 比較，並補充消融實驗（ablation study）。此外，第 3 節的格式設定不夠直覺。";white-space:pre-line;position:absolute;left:-176px;top:0;width:128px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid #8a5fc4;font:12px/1.5 system-ui,"Noto Sans TC",sans-serif;padding:8px 10px 10px;box-shadow:0 1px 4px rgba(0,0,0,.18);transform:none;pointer-events:none;z-index:3}
+:root:is([data-style="journal"],[data-style="jpromax"]) #viewNamer>.panel:nth-of-type(4) h2::after{content:"  \2190  明天 meeting 前要做完";font:400 14px/1 "Segoe Print","Bradley Hand","Comic Sans MS","Kaiti TC","KaiTi",cursive;color:var(--pen);margin-left:10px}
+:root:is([data-style="journal"],[data-style="jpromax"]) body::after{content:"立繪差分命名器_final_v3_真的final_改.pdf                    3 / 40     |     \2212    100%    +";white-space:pre;position:fixed;left:0;right:0;bottom:0;height:36px;line-height:36px;padding:0 16px;background:#323639;color:#f1f1f1;font:13px/36px system-ui,"Noto Sans TC",sans-serif;z-index:40;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+:root:is([data-style="journal"],[data-style="jpromax"]) .stylemenu{border-radius:2px;font-family:system-ui,"Noto Sans TC",sans-serif}
+:root:is([data-style="journal"],[data-style="jpromax"]) body.wide .wrap,:root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden])){padding:40px 48px 64px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden]))::before,:root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden])) h1{margin-left:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden]))::after{display:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden])) .vbar{margin:0 -48px;padding:6px 48px}
+@media (max-width:1000px){:root:is([data-style="journal"],[data-style="jpromax"]) .wrap{padding:32px 32px 56px} :root:is([data-style="journal"],[data-style="jpromax"]) .wrap::before,:root:is([data-style="journal"],[data-style="jpromax"]) h1{margin-left:0} :root:is([data-style="journal"],[data-style="jpromax"]) .wrap::after,:root:is([data-style="journal"],[data-style="jpromax"]) #viewNamer>.panel:nth-of-type(3)::after,:root:is([data-style="journal"],[data-style="jpromax"]) #viewNamer>.panel:nth-of-type(2)>p.hint:first-of-type::before{display:none} :root:is([data-style="journal"],[data-style="jpromax"]) .vbar{margin:0 -32px;padding:6px 32px}}
+@media (max-width:600px){:root:is([data-style="journal"],[data-style="jpromax"]) .wrap{margin:0;padding:24px 16px 56px;box-shadow:none} :root:is([data-style="journal"],[data-style="jpromax"]) .vbar{margin:0 -16px;padding:6px 16px} :root:is([data-style="journal"],[data-style="jpromax"]) body::after{content:"final_v3_真的final_改.pdf    3 / 40"}}
+:root:is([data-style="journal"],[data-style="jpromax"]) .clayers{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+:root:is([data-style="journal"],[data-style="jpromax"]) .segb+.segb::before{background:var(--bg)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .btn.rainbow,:root:is([data-style="journal"],[data-style="jpromax"]) .btn.rainbow:hover{background:linear-gradient(90deg,#ff8a8a,#ffc46b,#f6f07a,#8fe3a0,#7cc8ff,#a99bff,#e79bff,#ff8a8a);background-size:200% 100%;color:#1b1230;border:0;padding:5px 12px;text-decoration:none;font-weight:700}
 
 /* citations: [n] after a hint opens FAQ item n (only shown in the journal style) */
 .cite{display:none}
-:root[data-style="journal"] .cite{display:inline;color:var(--accent);text-indent:0}
-:root[data-style="journal"] .cite a{color:inherit;text-decoration:none}
-:root[data-style="journal"] .cite a:hover{text-decoration:underline}
-:root[data-style="journal"] .faq details.citehit{animation:citeHit 1.8s ease-out}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cite{display:inline;color:var(--accent);text-indent:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cite a{color:inherit;text-decoration:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cite a:hover{text-decoration:underline}
+:root:is([data-style="journal"],[data-style="jpromax"]) .faq details.citehit{animation:citeHit 1.8s ease-out}
 @keyframes citeHit{0%,40%{outline:3px solid var(--ink);outline-offset:2px}100%{outline:3px solid transparent;outline-offset:2px}}
 /* journal: the filename format reads as an equation */
-:root[data-style="journal"] .tokens{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 0;position:relative;border:0;background:none;padding:16px 56px 16px 8px;min-height:64px;font:italic 19px/1.4 "Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman","Noto Serif TC",serif}
-:root[data-style="journal"] .tokens::before{content:"檔名\2009=\2009";font-style:normal;margin-right:8px;white-space:pre}
-:root[data-style="journal"] .tokens::after{content:"(1)";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:15px "Palatino Linotype","Book Antiqua",Palatino,serif;font-style:normal}
-:root[data-style="journal"] .tokens .chip{background:none;border:0;border-radius:0;box-shadow:none;padding:0 2px;gap:0;color:var(--ink);font:inherit}
-:root[data-style="journal"] .tokens .chip:hover{outline:2px solid var(--ink);outline-offset:-2px}
-:root[data-style="journal"] .tokens .chip+.chip::before{content:"+";font-style:normal;margin:0 10px 0 6px;color:var(--ink)}
-:root[data-style="journal"] .tokens .chip:is(.t-sp,.t-us,.t-dash,.t-text)>span{font:15px "Courier New",Consolas,monospace;font-style:normal}
-:root[data-style="journal"] .tokens .chip:is(.t-sp,.t-us,.t-dash)>span::before,:root[data-style="journal"] .tokens .chip:is(.t-sp,.t-us,.t-dash)>span::after{content:"\201C"}
-:root[data-style="journal"] .tokens .chip:is(.t-sp,.t-us,.t-dash)>span::after{content:"\201D"}
-:root[data-style="journal"] .tokens .chip.t-num>span::after{content:"\2099";font-size:.7em}
-:root[data-style="journal"] .tokens .chip .cx{width:auto;height:auto;padding:0 2px;font:12px/1 system-ui,sans-serif;vertical-align:super;align-self:flex-start;opacity:.45;color:var(--muted)}
-:root[data-style="journal"] .tokens .chip .cx:hover{opacity:1;background:none;color:var(--pen)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 0;position:relative;border:0;background:none;padding:16px 56px 16px 8px;min-height:64px;font:italic 19px/1.4 "Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman","Noto Serif TC",serif}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens::before{content:"檔名\2009=\2009";font-style:normal;margin-right:8px;white-space:pre}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens::after{content:"(1)";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:15px "Palatino Linotype","Book Antiqua",Palatino,serif;font-style:normal}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip{background:none;border:0;border-radius:0;box-shadow:none;padding:0 2px;gap:0;color:var(--ink);font:inherit}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip:hover{outline:2px solid var(--ink);outline-offset:-2px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip+.chip::before{content:"+";font-style:normal;margin:0 10px 0 6px;color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip:is(.t-sp,.t-us,.t-dash,.t-text)>span{font:15px "Courier New",Consolas,monospace;font-style:normal}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip:is(.t-sp,.t-us,.t-dash)>span::before,:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip:is(.t-sp,.t-us,.t-dash)>span::after{content:"\201C"}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip:is(.t-sp,.t-us,.t-dash)>span::after{content:"\201D"}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip.t-num>span::after{content:"\2099";font-size:.7em}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip .cx{width:auto;height:auto;padding:0 2px;font:12px/1 system-ui,sans-serif;vertical-align:super;align-self:flex-start;opacity:.45;color:var(--muted)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tokens .chip .cx:hover{opacity:1;background:none;color:var(--pen)}
 
 /* ===== table layout for layers and combos (journal only) ===== */
 .clhead,.cmbhead{display:none}
 .cmbact{display:contents}
-:root[data-style="journal"] #cmpGroups .clayers,:root[data-style="journal"] #cmbList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:0;border-radius:0;background:none;margin-top:4px}
-:root[data-style="journal"] #cmbList:has(>p.hint){display:block;border:0;background:none}
-:root[data-style="journal"] #cmpGroups .clayers:empty{display:none}
-:root[data-style="journal"] #cmpGroups .clrow,:root[data-style="journal"] #cmpGroups .clnone,:root[data-style="journal"] #cmpGroups .clhead,:root[data-style="journal"] #cmbList .cmbrow,:root[data-style="journal"] #cmbList .cmbhead{display:grid;align-items:center;gap:8px;padding:6px 10px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
-:root[data-style="journal"] #cmpGroups .clrow,:root[data-style="journal"] #cmpGroups .clnone,:root[data-style="journal"] #cmpGroups .clhead{grid-template-columns:20px 22px 56px minmax(0,1fr) 22px 40px 30px}
-:root[data-style="journal"] #cmpGroups .clrow:hover,:root[data-style="journal"] #cmbList .cmbrow:hover{background:none}
-:root[data-style="journal"] #cmpGroups .clrow:last-child,:root[data-style="journal"] #cmpGroups .clnone:last-child,:root[data-style="journal"] #cmbList .cmbrow:last-child{border-bottom:1px solid var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clayers,:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:0;border-radius:0;background:none;margin-top:4px}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList:has(>p.hint){display:block;border:0;background:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clayers:empty{display:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clnone,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clhead,:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow,:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbhead{display:grid;align-items:center;gap:8px;padding:6px 10px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clnone,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clhead{grid-template-columns:20px 22px 56px minmax(0,1fr) 22px 40px 30px}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow:hover,:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow:hover{background:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow:last-child,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clnone:last-child,:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow:last-child{border-bottom:1px solid var(--ink)}
 .tcap{display:none}
-:root[data-style="journal"] .tcap{display:block;counter-increment:tbl;font-size:12px;line-height:1.5;padding:0 0 8px;color:var(--ink);text-align:center;font-variant:small-caps;letter-spacing:.02em}
-:root[data-style="journal"] .tcap::before{content:"Table " counter(tbl,upper-roman);display:block;font-weight:400}
-:root[data-style="journal"] #cmpGroups .clhead,:root[data-style="journal"] #cmbList .cmbhead{padding-top:3px;padding-bottom:3px;font-size:12.5px;font-weight:400;color:var(--ink);background:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);line-height:1.5}
-:root[data-style="journal"] #cmpGroups .clhead>span:nth-child(n+5),:root[data-style="journal"] #cmbList .cmbhead>span:last-child{text-align:center}
-:root[data-style="journal"] #cmpGroups .clrow>.grip{grid-column:1;padding:6px 0;text-align:center}
-:root[data-style="journal"] #cmpGroups .clrow>.clsel{grid-column:2;justify-self:center;margin:0}
-:root[data-style="journal"] #cmpGroups .clrow>.clth{grid-column:3}
-:root[data-style="journal"] #cmpGroups .clrow>.clname{grid-column:4}
-:root[data-style="journal"] #cmpGroups .clrow>.clwarn{grid-column:5;justify-self:center}
-:root[data-style="journal"] #cmpGroups .clrow>.clmul{grid-column:6;justify-self:center}
-:root[data-style="journal"] #cmpGroups .clrow>.lx{grid-column:7}
-:root[data-style="journal"] #cmpGroups .clnone>.clsel{grid-column:2;justify-self:center;margin:0}
-:root[data-style="journal"] #cmpGroups .clnone>span{grid-column:3/-1}
-:root[data-style="journal"] #cmbList .cmbrow,:root[data-style="journal"] #cmbList .cmbhead{grid-template-columns:20px 56px minmax(0,1fr) auto 30px;flex-wrap:nowrap}
-:root[data-style="journal"] #cmbList .cmbhead>span:nth-child(4),:root[data-style="journal"] #cmbList .cmbact{width:130px}
-:root[data-style="journal"] #cmbList .cmbact{display:flex;gap:6px;justify-content:flex-start}
-:root[data-style="journal"] #cmbList .cmbrow>.grip{padding:6px 0;text-align:center}
-:root[data-style="journal"] .clhead>span,:root[data-style="journal"] .cmbhead>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tcap{display:block;counter-increment:tbl;font-size:12px;line-height:1.5;padding:0 0 8px;color:var(--ink);text-align:center;font-variant:small-caps;letter-spacing:.02em}
+:root:is([data-style="journal"],[data-style="jpromax"]) .tcap::before{content:"Table " counter(tbl,upper-roman);display:block;font-weight:400}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clhead,:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbhead{padding-top:3px;padding-bottom:3px;font-size:12.5px;font-weight:400;color:var(--ink);background:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);line-height:1.5}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clhead>span:nth-child(n+5),:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbhead>span:last-child{text-align:center}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow>.grip{grid-column:1;padding:6px 0;text-align:center}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow>.clsel{grid-column:2;justify-self:center;margin:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow>.clth{grid-column:3}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow>.clname{grid-column:4}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow>.clwarn{grid-column:5;justify-self:center}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow>.clmul{grid-column:6;justify-self:center}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow>.lx{grid-column:7}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clnone>.clsel{grid-column:2;justify-self:center;margin:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clnone>span{grid-column:3/-1}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow,:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbhead{grid-template-columns:20px 56px minmax(0,1fr) auto 30px;flex-wrap:nowrap}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbhead>span:nth-child(4),:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbact{width:130px}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbact{display:flex;gap:6px;justify-content:flex-start}
+:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow>.grip{padding:6px 0;text-align:center}
+:root:is([data-style="journal"],[data-style="jpromax"]) .clhead>span,:root:is([data-style="journal"],[data-style="jpromax"]) .cmbhead>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:560px){
-  :root[data-style="journal"] #cmpGroups .clrow,:root[data-style="journal"] #cmpGroups .clnone,:root[data-style="journal"] #cmpGroups .clhead{grid-template-columns:16px 20px 36px minmax(0,1fr) auto 28px 24px;gap:4px;padding:6px}
-  :root[data-style="journal"] #cmpGroups .clth{width:36px;height:36px}
-  :root[data-style="journal"] #cmbList .cmbhead{display:none}
-  :root[data-style="journal"] #cmbList .cmbrow{grid-template-columns:18px 48px minmax(0,1fr) 30px;grid-template-areas:"g t n x" ". a a a";gap:6px 8px}
-  :root[data-style="journal"] #cmbList .cmbrow>.grip{grid-area:g}:root[data-style="journal"] #cmbList .cmbrow>.cmbth{grid-area:t;width:48px;height:72px}:root[data-style="journal"] #cmbList .cmbrow>.cmbname{grid-area:n}:root[data-style="journal"] #cmbList .cmbrow>.cmbdel{grid-area:x}:root[data-style="journal"] #cmbList .cmbrow>.cmbact{grid-area:a;width:auto}
+  :root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clnone,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clhead{grid-template-columns:16px 20px 36px minmax(0,1fr) auto 28px 24px;gap:4px;padding:6px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clth{width:36px;height:36px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbhead{display:none}
+  :root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow{grid-template-columns:18px 48px minmax(0,1fr) 30px;grid-template-areas:"g t n x" ". a a a";gap:6px 8px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow>.grip{grid-area:g}:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow>.cmbth{grid-area:t;width:48px;height:72px}:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow>.cmbname{grid-area:n}:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow>.cmbdel{grid-area:x}:root:is([data-style="journal"],[data-style="jpromax"]) #cmbList .cmbrow>.cmbact{grid-area:a;width:auto}
 }
 
 /* journal: group list as a full-width table above the layer table */
-:root[data-style="journal"] .compgrid{grid-template-columns:minmax(0,1fr);gap:28px}
-:root[data-style="journal"] .cside{position:static;max-height:none;overflow:visible;border:0;padding:0;display:flex;flex-direction:column;gap:12px}
-:root[data-style="journal"] .cside .slist{order:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-:root[data-style="journal"] .cside .shead{order:2}
-:root[data-style="journal"] .cside #quickRow{order:3;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
-:root[data-style="journal"] .cside .shead .btn{width:auto!important}
+:root:is([data-style="journal"],[data-style="jpromax"]) .compgrid{grid-template-columns:minmax(0,1fr);gap:28px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cside{position:static;max-height:none;overflow:visible;border:0;padding:0;display:flex;flex-direction:column;gap:12px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cside .slist{order:1;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cside .shead{order:2}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cside #quickRow{order:3;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
+:root:is([data-style="journal"],[data-style="jpromax"]) .cside .shead .btn{width:auto!important}
 .sthead{display:none}
-:root[data-style="journal"] .sthead,:root[data-style="journal"] .slist .sitem{display:grid;grid-template-columns:20px minmax(90px,1.2fr) 64px minmax(0,3fr);align-items:center;gap:8px;padding:3px 8px;margin:0;border:0;border-radius:0;background:none;font-size:12.5px}
-:root[data-style="journal"] .sthead{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);line-height:1.5;color:var(--ink);cursor:default}
-:root[data-style="journal"] .slist .sitem:not(.sthead):last-child{border-bottom:1px solid var(--ink)}
-:root[data-style="journal"] .slist .sitem .sbody{display:contents}
-:root[data-style="journal"] .slist .sitem>.grip,:root[data-style="journal"] .slist .sitem .sname,:root[data-style="journal"] .slist .sitem .sbadge,:root[data-style="journal"] .slist .sitem .ssub{grid-row:1}
-:root[data-style="journal"] .slist .sitem .grip{grid-column:1;text-align:center;padding:4px 0}
-:root[data-style="journal"] .slist .sitem .sname{grid-column:2;font-weight:400;font-size:13px}
-:root[data-style="journal"] .slist .sitem .sbadge{grid-column:3;justify-self:start;border:0;border-radius:0;padding:0;font-size:12.5px;color:var(--ink)}
-:root[data-style="journal"] .slist .sitem .ssub{grid-column:4;font-size:12.5px;color:var(--ink);white-space:normal}
-:root[data-style="journal"] .slist .sitem.on{outline:2px solid var(--ink);outline-offset:-2px}
-:root[data-style="journal"] .slist .sitem:hover{background:none}
+:root:is([data-style="journal"],[data-style="jpromax"]) .sthead,:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem{display:grid;grid-template-columns:20px minmax(90px,1.2fr) 64px minmax(0,3fr);align-items:center;gap:8px;padding:3px 8px;margin:0;border:0;border-radius:0;background:none;font-size:12.5px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .sthead{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);line-height:1.5;color:var(--ink);cursor:default}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem:not(.sthead):last-child{border-bottom:1px solid var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .sbody{display:contents}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem>.grip,:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .sname,:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .sbadge,:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .ssub{grid-row:1}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .grip{grid-column:1;text-align:center;padding:4px 0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .sname{grid-column:2;font-weight:400;font-size:13px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .sbadge{grid-column:3;justify-self:start;border:0;border-radius:0;padding:0;font-size:12.5px;color:var(--ink)}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .ssub{grid-column:4;font-size:12.5px;color:var(--ink);white-space:normal}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem.on{outline:2px solid var(--ink);outline-offset:-2px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem:hover{background:none}
 @media (max-width:560px){
-  :root[data-style="journal"] .sthead,:root[data-style="journal"] .slist .sitem{grid-template-columns:16px minmax(0,1fr) 44px;gap:2px 6px}
-  :root[data-style="journal"] .slist .sitem .ssub{grid-column:2/-1;grid-row:2}
-  :root[data-style="journal"] .sthead>span:nth-child(4){display:none}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .sthead,:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem{grid-template-columns:16px minmax(0,1fr) 44px;gap:2px 6px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .ssub{grid-column:2/-1;grid-row:2}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .sthead>span:nth-child(4){display:none}
 }
 
 /* journal: wide screens put the group table (Table I) beside the layer table (Table II) */
 @media (min-width:1200px){
-  :root[data-style="journal"] .compgrid{grid-template-columns:300px minmax(0,1fr);gap:28px}
-  :root[data-style="journal"] .sthead,:root[data-style="journal"] .slist .sitem{grid-template-columns:16px minmax(0,1fr) 44px;gap:2px 6px}
-  :root[data-style="journal"] .slist .sitem .ssub{grid-column:2/-1;grid-row:2}
-  :root[data-style="journal"] .sthead>span:nth-child(4){display:none}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .compgrid{grid-template-columns:300px minmax(0,1fr);gap:28px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .sthead,:root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem{grid-template-columns:16px minmax(0,1fr) 44px;gap:2px 6px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem .ssub{grid-column:2/-1;grid-row:2}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .sthead>span:nth-child(4){display:none}
 }
 
 /* journal wide: align Table I and Table II on one grid row so they have the same top and bottom */
 @media (min-width:1200px){
-  :root[data-style="journal"] .compgrid{grid-template-columns:300px minmax(0,1fr) 300px;column-gap:28px;row-gap:12px;align-items:start}
-  :root[data-style="journal"] .compgrid .compmain,:root[data-style="journal"] .compgrid .cdetail,:root[data-style="journal"] .compgrid .cgroups,:root[data-style="journal"] .compgrid .cgroup.cur,:root[data-style="journal"] .compgrid .cside{display:contents}
-  :root[data-style="journal"] .compmain>p.hint{grid-column:1/4;grid-row:1}
-  :root[data-style="journal"] .cgroup.cur>.cgtop{grid-column:1/3;grid-row:2}
-  :root[data-style="journal"] .comppv{grid-column:3;grid-row:2/span 4;position:static;align-self:start}
-  :root[data-style="journal"] .cgroup.cur>.cgsum{grid-column:1/3;grid-row:3}
-  :root[data-style="journal"] .cside .slist{grid-column:1;grid-row:4;align-self:stretch;align-content:start;margin:0;border-bottom:1px solid var(--ink)}
-  :root[data-style="journal"] #cmpGroups .clayers{grid-column:2;grid-row:4;align-self:stretch;align-content:start;margin:0;border-bottom:1px solid var(--ink)}
-  :root[data-style="journal"] .slist .sitem:not(.sthead):last-child,:root[data-style="journal"] #cmpGroups .clrow:last-child,:root[data-style="journal"] #cmpGroups .clnone:last-child{border-bottom:0}
-  :root[data-style="journal"] .cside .shead{grid-column:1;grid-row:5}
-  :root[data-style="journal"] .cgroup.cur>.cgadd{grid-column:2;grid-row:5}
-  :root[data-style="journal"] .cgroup.cur>.cgadv{grid-column:2;grid-row:6}
-  :root[data-style="journal"] .cside #quickRow{grid-column:1;grid-row:6}
-  :root[data-style="journal"] .compmain>section{grid-column:2/4}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .compgrid{grid-template-columns:300px minmax(0,1fr) 300px;column-gap:28px;row-gap:12px;align-items:start}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .compgrid .compmain,:root:is([data-style="journal"],[data-style="jpromax"]) .compgrid .cdetail,:root:is([data-style="journal"],[data-style="jpromax"]) .compgrid .cgroups,:root:is([data-style="journal"],[data-style="jpromax"]) .compgrid .cgroup.cur,:root:is([data-style="journal"],[data-style="jpromax"]) .compgrid .cside{display:contents}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .compmain>p.hint{grid-column:1/4;grid-row:1}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .cgroup.cur>.cgtop{grid-column:1/3;grid-row:2}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .comppv{grid-column:3;grid-row:2/span 4;position:static;align-self:start}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .cgroup.cur>.cgsum{grid-column:1/3;grid-row:3}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .cside .slist{grid-column:1;grid-row:4;align-self:stretch;align-content:start;margin:0;border-bottom:1px solid var(--ink)}
+  :root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clayers{grid-column:2;grid-row:4;align-self:stretch;align-content:start;margin:0;border-bottom:1px solid var(--ink)}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .slist .sitem:not(.sthead):last-child,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clrow:last-child,:root:is([data-style="journal"],[data-style="jpromax"]) #cmpGroups .clnone:last-child{border-bottom:0}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .cside .shead{grid-column:1;grid-row:5}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .cgroup.cur>.cgadd{grid-column:2;grid-row:5}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .cgroup.cur>.cgadv{grid-column:2;grid-row:6}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .cside #quickRow{grid-column:1;grid-row:6}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .compmain>section{grid-column:2/4}
 }
 
 
 /* journal: narrow screens keep the compose page padding and the theme buttons inside the page */
 @media (max-width:1000px){
-  :root[data-style="journal"] .wrap:has(#viewComp:not([hidden])){padding:32px 32px 56px}
-  :root[data-style="journal"] .wrap:has(#viewComp:not([hidden])) .vbar{margin:0 -32px;padding:6px 32px}
-  :root[data-style="journal"] .toolbtns{right:24px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden])){padding:32px 32px 56px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden])) .vbar{margin:0 -32px;padding:6px 32px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .toolbtns{right:24px}
 }
 @media (max-width:600px){
-  :root[data-style="journal"] .wrap:has(#viewComp:not([hidden])){padding:24px 16px 56px}
-  :root[data-style="journal"] .wrap:has(#viewComp:not([hidden])) .vbar{margin:0 -16px;padding:6px 16px}
-  :root[data-style="journal"] .toolbtns{right:8px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden])){padding:24px 16px 56px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .wrap:has(#viewComp:not([hidden])) .vbar{margin:0 -16px;padding:6px 16px}
+  :root:is([data-style="journal"],[data-style="jpromax"]) .toolbtns{right:8px}
 }
 
 /* journal: the empty-plan message becomes a reviewer complaint */
-:root[data-style="journal"] .notice[data-empty]{font-size:0}
-:root[data-style="journal"] .notice[data-empty]::before{font-size:14px}
-:root[data-style="journal"] .notice[data-empty]::after{content:"樣本數太少";font-size:14px;font-weight:400}
+:root:is([data-style="journal"],[data-style="jpromax"]) .notice[data-empty]{font-size:0}
+:root:is([data-style="journal"],[data-style="jpromax"]) .notice[data-empty]::before{font-size:14px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .notice[data-empty]::after{content:"樣本數太少";font-size:14px;font-weight:400}
 
 /* journal: the header rule stops before the theme buttons instead of running through them */
-:root[data-style="journal"] .wrap::before{margin-right:100px}
+:root:is([data-style="journal"],[data-style="jpromax"]) .wrap::before{margin-right:100px}
 
 /* editor style: the layer list is written as code that follows the group's 單選/多選 and 固定/版本/差分 (checked layers only matter for 固定; for 版本/差分 they only pick the preview) */
 :root:is([data-style="editor"],[data-style="promax"]) #cmpGroups .clayers{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
@@ -1021,6 +1021,25 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
 :root[data-style="promax"] #cmpGroups .clayers[data-role="item"][data-mode="multi"]::before{content:"for (const I of 2ⁿ([   // " attr(data-gname) " · ITEM·MULTI · n=" attr(data-cnt)}
 :root[data-style="promax"] #cmpGroups .clayers[data-role="version"][data-mode="single"]::after,:root[data-style="promax"] #cmpGroups .clayers[data-role="item"][data-mode="single"]::after{content:"]) emit();  // sel ↦ preview"}
 :root[data-style="promax"] #cmpGroups .clayers[data-role="version"][data-mode="multi"]::after,:root[data-style="promax"] #cmpGroups .clayers[data-role="item"][data-mode="multi"]::after{content:"])) emit();  // sel ↦ preview"}
+
+/* ===== journal PRO MAX: a manuscript under review, with line numbers, a watermark, footnotes and equation numbers everywhere ===== */
+:root[data-style="jpromax"]::before{content:"1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 10\A 11\A 12\A 13\A 14\A 15\A 16\A 17\A 18\A 19\A 20\A 21\A 22\A 23\A 24\A 25\A 26\A 27\A 28\A 29\A 30\A 31\A 32\A 33\A 34\A 35\A 36\A 37\A 38\A 39\A 40\A 41\A 42\A 43\A 44\A 45\A 46\A 47\A 48\A 49\A 50\A 51\A 52\A 53\A 54\A 55\A 56\A 57\A 58\A 59\A 60\A 61\A 62\A 63\A 64\A 65\A 66\A 67\A 68\A 69\A 70\A 71\A 72\A 73\A 74\A 75\A 76\A 77\A 78\A 79\A 80\A 81\A 82\A 83\A 84\A 85\A 86\A 87\A 88\A 89\A 90\A 91\A 92\A 93\A 94\A 95\A 96\A 97\A 98\A 99\A 100\A 101\A 102\A 103\A 104\A 105\A 106\A 107\A 108\A 109\A 110\A 111\A 112\A 113\A 114\A 115\A 116\A 117\A 118\A 119\A 120\A 121\A 122\A 123\A 124\A 125\A 126\A 127\A 128\A 129\A 130\A 131\A 132\A 133\A 134\A 135\A 136\A 137\A 138\A 139\A 140\A 141\A 142\A 143\A 144\A 145\A 146\A 147\A 148\A 149\A 150\A 151\A 152\A 153\A 154\A 155\A 156\A 157\A 158\A 159\A 160\A 161\A 162\A 163\A 164\A 165\A 166\A 167\A 168\A 169\A 170\A 171\A 172\A 173\A 174\A 175\A 176\A 177\A 178\A 179\A 180\A 181\A 182\A 183\A 184\A 185\A 186\A 187\A 188\A 189\A 190\A 191\A 192\A 193\A 194\A 195\A 196\A 197\A 198\A 199\A 200";white-space:pre;position:fixed;left:6px;top:20px;bottom:36px;width:32px;overflow:hidden;text-align:right;font:10px/22px "Times New Roman",serif;color:#9a9a9a;z-index:3;pointer-events:none}
+:root[data-style="jpromax"]::after{content:"UNDER REVIEW \2014  DO NOT DISTRIBUTE";position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-32deg);font:700 min(9vw,96px)/1 "Times New Roman",serif;color:rgba(160,160,160,.16);white-space:nowrap;z-index:2;pointer-events:none}
+:root[data-style="jpromax"] .btn:not(.rainbow)::before{content:"[";color:var(--muted)}
+:root[data-style="jpromax"] .btn:not(.rainbow)::after{content:"]\2020";color:var(--muted);font-size:.8em;vertical-align:super}
+:root[data-style="jpromax"] p.hint::after{content:" [citation needed]";color:var(--pen);font-size:.75em;vertical-align:super;text-indent:0}
+:root[data-style="jpromax"] label.f::before{content:"Let ";font-style:normal;color:var(--muted)}
+:root[data-style="jpromax"] label.f::after{content:" \2208 \211D.";font-style:normal;color:var(--muted)}
+:root[data-style="jpromax"] .step::before{content:"\A7";margin-right:1px}
+:root[data-style="jpromax"] .cname::after{content:" Adapted from [3]; reproduced with permission.";font-size:.8em;color:var(--muted)}
+:root[data-style="jpromax"] .preview::after{content:"(2)";float:right;font-style:normal}
+:root[data-style="jpromax"] .notice:not(:empty)::after{content:" \2021";font-weight:700}
+:root[data-style="jpromax"] h2::after{content:" \2014 Appendix " counter(tbl,upper-alpha);font-size:11px;font-weight:400;color:var(--muted)}
+:root[data-style="jpromax"] .faq h2::after{content:"（常見問題）"}
+:root[data-style="jpromax"] .foot::after{content:"\A9 2026 The Authors. Licensee: 某實驗室. This article is an open access article distributed under the terms and conditions of the Creative Commons Attribution (CC BY) license. Conflicts of interest: the authors declare no conflict of interest, except the one with the deadline.";display:block;margin-top:8px;font-size:11px;color:var(--muted);line-height:1.5}
+:root[data-style="jpromax"] .faq details:first-of-type::after{display:none}
+:root[data-style="jpromax"] .cname::after{display:block;overflow-wrap:break-word;word-break:normal}
+@media (max-width:760px){:root[data-style="jpromax"]::before{display:none}}
 </style>
 </head>
 <body>
@@ -3595,14 +3614,14 @@ const FX={
   light:{"kind":"snow","colors":["#ffffff","#fbfdff"],"stroke":"rgba(120,130,200,.45)","count":80,"rMin":3.4,"rMax":7.2,"speed":1}
 };
 /* snow outline per style: a clean white flake with a thin tinted edge reads as snow (not dust) on a light background */
-const SNOWTINT={studio:['rgba(60,120,140,.75)','rgba(60,120,140,.4)'],paper:['rgba(150,100,70,.7)','rgba(150,100,70,.35)'],sticker:['rgba(26,21,48,.7)','rgba(26,21,48,.3)'],color:['rgba(106,95,208,.75)','rgba(106,95,208,.38)'],archive:['rgba(153,0,0,.7)','rgba(153,0,0,.3)'],room:['rgba(245,0,87,.7)','rgba(245,0,87,.3)'],editor:['rgba(0,102,184,.7)','rgba(0,102,184,.3)'],promax:['rgba(0,102,184,.7)','rgba(0,102,184,.3)'],journal:['rgba(60,60,60,.6)','rgba(60,60,60,.28)'],plain:['rgba(44,86,214,.7)','rgba(44,86,214,.35)']};
+const SNOWTINT={studio:['rgba(60,120,140,.75)','rgba(60,120,140,.4)'],paper:['rgba(150,100,70,.7)','rgba(150,100,70,.35)'],sticker:['rgba(26,21,48,.7)','rgba(26,21,48,.3)'],color:['rgba(106,95,208,.75)','rgba(106,95,208,.38)'],archive:['rgba(153,0,0,.7)','rgba(153,0,0,.3)'],room:['rgba(245,0,87,.7)','rgba(245,0,87,.3)'],editor:['rgba(0,102,184,.7)','rgba(0,102,184,.3)'],promax:['rgba(0,102,184,.7)','rgba(0,102,184,.3)'],journal:['rgba(60,60,60,.6)','rgba(60,60,60,.28)'],jpromax:['rgba(60,60,60,.6)','rgba(60,60,60,.28)'],plain:['rgba(44,86,214,.7)','rgba(44,86,214,.35)']};
 function fxCfg(m){const c=Object.assign({},FX[m]);if(m==='light'){const t=SNOWTINT[look]||SNOWTINT.color;c.stroke=t[0];c.glow=t[1];}return c;}
 let stopFx=null,fxMode='';
 const darkMq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 function curTheme(){const t=document.documentElement.dataset.theme;return t||(darkMq&&darkMq.matches?'dark':'light');}
 const STYLES=[['studio','工作室','#2e7d83'],['paper','紙本筆記','#a5432d'],['sticker','貼紙','#ff5c8d'],['color','彩色（原本）','#6a5fd0'],['plain','簡潔','#2c56d6']];
-const EGGS=[['archive','紅色圖書館','#990000'],['room','跑團房間','#f50057'],['editor','編輯器','#007acc'],['promax','編輯器 PRO MAX','#d73a49'],['journal','論文','#1a1a1a']];
-const FXSTYLES=['studio','paper','sticker','color','plain','archive','room','editor','promax','journal'];
+const EGGS=[['archive','紅色圖書館','#990000'],['room','跑團房間','#f50057'],['editor','編輯器','#007acc'],['promax','編輯器 PRO MAX','#d73a49'],['journal','論文','#1a1a1a'],['jpromax','論文 PRO MAX','#8a1c1c']];
+const FXSTYLES=['studio','paper','sticker','color','plain','archive','room','editor','promax','journal','jpromax'];
 let fxOn=true,look='studio';
 try{
   fxOn=localStorage.getItem('spriteNamerFx')!=='off';
@@ -3633,21 +3652,33 @@ var PM_PH={'例如：帽子':'""','例如 256':'256','自訂文字':'text','幫�
 var PM_RE=[[/^（(\d+) 張）$/,'n=$1'],[/^已加入 (\d+) 張.*$/,'push ✓ n=$1'],[/^還沒有.*$/,'presets ≡ []'],[/^目前：(.*)・共 (\d+) 個$/,'sel=$1 ∥ n=$2'],[/^(\d+) 張$/,'$1'],[/^：(.*)$/,function(m,a){return ' ∈ {'+a.replace(/、/g,',')+'}';}],[/^(\d+) 個版本$/,'$1 × V'],
  [/^原尺寸 (\d+)×(\d+) px。.*$/,'dim = ⟨$1,$2⟩; preview ≡ ⨯(sel)'],[/^會輸出 (\d+) 個版本 × 每版 (\d+) 張 = 共 (\d+) 張。\s*版本：(.*?)。?$/,function(m,a,b,c,d){return 'out = '+a+' × '+b+' ≡ '+c+'  // V ∈ {'+d.replace(/、/g,',')+'}';}],
  [/^已載入範例.*$/,'fixture ✓']];
-function pmTr(t){if(PM_MAP.hasOwnProperty(t))return PM_MAP[t];for(var i=0;i<PM_RE.length;i++){if(PM_RE[i][0].test(t))return t.replace(PM_RE[i][0],PM_RE[i][1]);}return null;}
+var PJ_MAP={"合成差分": "Differential Synthesis via Layer Superposition", "把分開的圖層（PNG，畫布大小相同、位置對齊）疊起來，一次輸出各種表情與配件的組合，再自動送到「命名」分頁整理檔名。": "Let 𝓛 = {Lᵢ ∈ ℝ^(w×h×4)} denote co-registered raster layers; we compute the Cartesian product ∏ⱼ 𝒢ⱼ and forward the resulting set to the designation module (Eq. 1).", "角色名字（送到命名時使用，可留空）": "Subject identifier ς (optional)", "第一次用？載入範例": "Load exemplar dataset 𝒟₀", "匯入 PSD": "Ingest PSD [4]", "＋ 新增圖層組": "Instantiate group 𝒢", "＋ 身體": "𝒢 ← torso", "＋ 衣服": "𝒢 ← apparel", "＋ 眼睛": "𝒢 ← ocular", "＋ 眉毛": "𝒢 ← supraorbital", "＋ 嘴": "𝒢 ← oral", "＋ 表情（整張）": "𝒢 ← affect (holistic)", "＋ 配件（多選）": "𝒢 ← accessories (⊆)", "＋ 空白": "𝒢 ← ∅", "圖層組一覽，每一列是一組圖層，點一列切換。": "Index of groups", "圖層組": "Group", "用法": "Role", "目前選用": "Current", "差分": "Differential", "版本": "Variant", "固定": "Invariant", "圖層名稱會變成檔名，不用一次取好，送至「命名」分頁處理也可以。": "Layer designators are mapped to filenames via ϕ (deferred evaluation; cf. Section 3).", "單選": "|S| = 1", "多選": "|S| ≥ 0", "每張都一樣": "Role: invariant", "分成版本": "Role: variant", "分成差分": "Role: differential", "混合：一般": "Blend: α-over", "混合：色彩增值": "Blend: multiplicative", "混合：各自不同": "Blend: heterogeneous", "含「沒有」": "∅ ∈ 𝒢", "每個版本內會有": "Cardinality per variant:", "這一組的圖層，勾選的會被疊進成品。": "Checked layers are composited into the output Ŷ.", "用": "χ", "縮圖": "Thumb.", "圖層名稱": "Designator", "乘": "⊗", "（不使用）": "∅ (null)", "＋ 加入圖層（PNG）": "Append layer (PNG)", "自動命名": "Auto-designate", "⚙": "Θ", "也可以把 PNG 拖進這個框": "Drag-and-drop of PNG is supported (Fig. S1).", "名稱前綴": "Prefix π", "起始編號": "Offset n₀", "位數": "Padding d", "連接符號": "Delimiter δ", "編號方向": "Orientation", "1（1、2…）": "d = 1", "2（01、02…）": "d = 2", "3（001…）": "d = 3", "由上到下": "top → bottom", "由下到上": "bottom → top", "名稱前綴留空時，用圖層組名稱。例：組名「頭髮」→ 頭髮1、頭髮2…。按「自動命名」套用。": "If π = ∅, the group designator is used; e.g., g = “hair” ⇒ hair₁, hair₂, …", "會產生": "Yields", "每張都用：": "Invariant set:", "（目前勾選的）": "(currently selected)", "預覽": "Preview", "底色": "Backdrop", "組合清單": "Combination Set 𝒞", "在上面勾好一種組合，存起來，再勾下一種。名字會當作這張圖的形容。最後一次輸出全部。": "Select a combination c ∈ 𝒞, store it, and iterate; the designator serves as descriptor; export ∀c at once.", "＋ 把目前勾選存成組合": "Store current selection as c", "還沒有存任何組合。": "𝒞 = ∅.", "差分用「組合清單」：每個版本輸出清單裡的組合（": "Differentials are drawn from 𝒞 for each variant (|𝒞| =", "個）": ").", "差分自動展開：標成「分成差分」的圖層組，每個選項各一張（多組會互相搭配）": "Differential groups are expanded combinatorially (Cartesian product across groups).", "圖層名稱合在一起時，中間插入：": "Concatenation delimiter:", "（不插入）": "ε (none)", "-　連字號": "“-” (hyphen)", "+　加號": "“+” (plus)", "_　底線": "“_” (underscore)", "・　中點": "“·” (interpunct)", "空格": "“␣” (space)", ".　句點": "“.” (period)", "角色名字和版本名稱相同的，併入命名分頁裡既有的版本（不會另開新版本）": "Variants sharing identifier ς are merged into the existing variant (no new variant is instantiated).", "合成並送到命名": "Execute synthesis → designation", "匯出成 PSD（整理後的圖層）": "Export reorganised layers (PSD)", "停止": "Abort", "替立繪差分圖批量加上名字與編號，也能把分開的圖層合成各種差分。支援直接拖入：圖片檔、.zip、.json、.psd。": "We present a browser-based framework for batch designation and indexing of character sprite variants, and for synthesising differentials from layered inputs. Direct ingestion of images, .zip, .json, and .psd is supported.", "角色與版本": "Subject and Variants", "角色名字": "Subject identifier ς", "這個版本的名稱（選填）": "Variant designator (optional)", "複製成新版本": "Replicate as new variant", "連圖片一起複製": "Deep copy (incl. images)", "＋ 新增空白版本": "Instantiate empty variant", "刪除此版本": "Delete this variant", "把這個版本的形容同步到其他版本": "Propagate descriptors to all other variants", "只補空白的名稱": "Fill empty entries only", "匯入先前的匯出": "Import previous export", "同一個角色可以有好幾個版本，例如「本體」和「戴帽子」，每個版本放自己的一批圖。只有一個版本的話，可以直接跳到第 2 步。": "Each subject admits multiple variants (e.g., base and hat), each carrying its own image set; if |V| = 1, proceed directly to Step 2.", "圖片": "Images", "選擇圖片": "Acquire images", "逐張輸入形容": "Annotate individually", "去背": "Matting", "拖曳卡片上方的條列來改順序，編號會即時變動；點圖片可放大並輸入形容。": "Reordering is achieved by dragging the handle; indices update in real time. Click to magnify and annotate.", "加入圖片時，從檔名偵測形容": "Infer descriptors from filenames upon ingestion", "角色名字是空的時，從檔名偵測名字": "Infer ς from filenames if ς = ∅", "偵測會自動讀編號後面的文字當作形容。": "Inference reads the string following the index as the descriptor.", "＋ 新增圖片": "Append image", "點這裡選擇圖片，或把圖片拖進頁面": "Click to select, or drop images anywhere on the page.", "依原檔名排序": "Sort by original filename", "反轉順序": "Reverse order", "清空圖片": "Clear all images", "統一裁切（選填）": "Uniform cropping (optional)", "輸出時只取一塊範圍": "Restrict output to region R", "放入全身立繪時很好用：只框選一次臉部（或任何位置），這個版本的所有圖片都會用同樣的位置與比例裁出來。": "Selecting R once (e.g., the face) applies the identical region and ratio to all images in the variant.", "設定裁切範圍": "Specify R", "輸出方式": "Output mode", "只輸出裁切後的圖": "Cropped only", "原圖＋裁切圖（裁切圖放在 crop 資料夾）": "Original + cropped (→ ./crop/)", "輸出寬度 px（空白＝裁切原尺寸）": "Output width (px; ∅ = native)", "檔名格式": "Filename Format ϕ", "名字": "ς", "編號": "n", "形容": "d", "＋ 名字": "+ ς", "＋ 編號": "+ n", "＋ 形容": "+ d", "＋ 版本": "+ v", "＋ 空格": "+ “␣”", "＋ _ 底線": "+ “_”", "＋ - 連字號": "+ “-”", "加入文字": "Append literal", "編號樣式": "Index style", "(1)，像電腦複製檔": "(n)", "純數字 01": "zero-padded", "[1]": "[n]", "位數（2 會變 01）": "Digits d (d = 2 ⇒ 01)", "我的格式：": "Saved formats:", "存成我的格式": "Save format", "還原預設": "Reset to default", "下載": "Dissemination", "下載此版本 ZIP": "Export variant (ZIP)", "下載全部版本 ZIP": "Export all variants (ZIP)", "複製新檔名清單": "Copy filename list", "ZIP 內附設定檔 sprite-namer.json（之後可以重新匯入）": "Append configuration sprite-namer.json to the archive (re-importable).", "下載全部版本時，每個版本放進各自的資料夾（取消勾選則全部放在同一層，重複檔名會自動加 (2)）": "Place each variant in its own directory; collisions are resolved by suffix (k).", "檔名清單（此版本）": "Filename list (this variant)", "無法直接複製，已把清單選取起來，請手動複製。": "Clipboard access denied; list selected for manual copy.", "ZIP 內是原圖加上新檔名，不會重新壓縮或改畫質。下載全部版本時可選擇要不要按版本分資料夾。": "Archives contain the original bytes under new filenames; no recompression or quality loss occurs."};
+var PJ_PH={"例如：艾莉": "e.g., Alice", "例如：帽子": "e.g., hat", "例如 256": "e.g., 256", "自訂文字": "literal", "幫目前的格式取個名字": "format designator", "圖層組名稱，例如：表情": "group designator", "（無）": "ε", "組合名稱，例如：微笑（留空會用圖層名稱）": "combination designator (default: layer designator)"};
+var PJ_FAQ=["On the computational tractability of large-scale raster corpora in single-threaded browsers", "Disentangling variant and differential: an ontological taxonomy", "Brush-coupled matting: a counterexample to idempotence", "Degenerate hierarchies in PSD ingestion: causes and remedies", "Loss of masks, blend modes, and text under lossy PSD flattening"];
+var PJ_RE=[[/^（(\d+) 張）$/,'(n = $1)'],[/^已加入 (\d+) 張.*$/,'Ingested n = $1.'],[/^還沒有.*$/,'No saved formats.'],[/^目前：(.*)・共 (\d+) 個$/,'current: $1; |𝒢| = $2'],[/^(\d+) 張$/,'N = $1'],[/^：(.*)$/,function(m,a){return ' ∈ {'+a.replace(/、/g,', ')+'}';}],[/^(\d+) 個版本$/,'$1 variants'],[/^原尺寸 (\d+)×(\d+) px。.*$/,'Native resolution $1×$2 px; the preview reflects the current selection and is expanded per role upon export.'],[/^會輸出 (\d+) 個版本 × 每版 (\d+) 張 = 共 (\d+) 張。\\s*版本：(.*?)。?$/,function(m,a,b,c,d){return 'Output: '+a+' variants × '+b+' per variant = '+c+' images in total (variants: '+d.replace(/、/g,', ')+').';}],[/^已載入範例.*$/,'Exemplar loaded.']];
+var pmStyle='';
+function pmCur(){return look==='jpromax'?{m:PJ_MAP,re:PJ_RE,ph:PJ_PH,faq:function(i){return PJ_FAQ[i]||('Ref. '+(i+1));}}:{m:PM_MAP,re:PM_RE,ph:PM_PH,faq:function(i){return 'faq_'+(i+1);}};}
+function pmTr(t,D){if(D.m.hasOwnProperty(t))return D.m[t];for(var i=0;i<D.re.length;i++){if(D.re[i][0].test(t))return t.replace(D.re[i][0],D.re[i][1]);}return null;}
 function pmRun(){
-  pmT=0;if(!pmOn)return;var root=document.getElementById('viewComp');if(!root)return;
+  pmT=0;if(!pmOn)return;var root=document.getElementById('viewComp');if(!root)return;var D=pmCur();
   var list=[],n,rts=[root,document.getElementById('viewNamer'),document.querySelector('.sub'),document.querySelector('.faq')];rts.forEach(function(rt){if(!rt)return;var w=document.createTreeWalker(rt,NodeFilter.SHOW_TEXT);while(n=w.nextNode())list.push(n);});
   list.forEach(function(n){var v=n.nodeValue,t=v.trim();if(!t)return;var rec=n.__pm;if(rec&&rec.out===v)return;
-    var o=pmTr(t),sm=n.parentNode&&n.parentNode.closest?n.parentNode.closest('.faq summary'):null;if(sm){var ds=[].slice.call(sm.parentNode.parentNode.querySelectorAll('details>summary'));o='faq_'+(ds.indexOf(sm)+1);}if(o==null)return;var nv=v.replace(t,o);n.__pm={orig:v,out:nv};pmNodes.add(n);n.nodeValue=nv;});
-  document.querySelectorAll('#viewComp [placeholder],#viewNamer [placeholder]').forEach(function(e){var p=e.getAttribute('placeholder');if(e.__pmph!==undefined&&PM_PH[e.__pmph]!==undefined&&PM_PH[e.__pmph]===p)return;if(PM_PH.hasOwnProperty(p)){e.__pmph=p;pmPh.add(e);e.setAttribute('placeholder',PM_PH[p]);}});
+    var o=pmTr(t,D),sm=n.parentNode&&n.parentNode.closest?n.parentNode.closest('.faq summary'):null;if(sm){var ds=[].slice.call(sm.parentNode.parentNode.querySelectorAll('details>summary'));o=D.faq(ds.indexOf(sm));}if(o==null)return;
+    var nv=v.replace(t,o);n.__pm={orig:v,out:nv};pmNodes.add(n);n.nodeValue=nv;});
+  document.querySelectorAll('#viewComp [placeholder],#viewNamer [placeholder]').forEach(function(e){var p=e.getAttribute('placeholder');if(e.__pmph!==undefined&&D.ph[e.__pmph]!==undefined&&D.ph[e.__pmph]===p)return;if(D.ph.hasOwnProperty(p)){e.__pmph=p;pmPh.add(e);e.setAttribute('placeholder',D.ph[p]);}});
 }
 function pmSched(){if(!pmT)pmT=requestAnimationFrame(pmRun);}
+function pmRevert(){
+  pmOn=false;if(pmObs){pmObs.disconnect();pmObs=null;}
+  pmNodes.forEach(function(n){if(n.__pm&&n.nodeValue===n.__pm.out)n.nodeValue=n.__pm.orig;n.__pm=null;});pmNodes.clear();
+  pmPh.forEach(function(e){if(e.__pmph!==undefined){e.setAttribute('placeholder',e.__pmph);e.__pmph=undefined;}});pmPh.clear();
+}
 function proMaxSync(){
-  var on=look==='promax';
-  if(on&&!pmOn){pmOn=true;pmObs=new MutationObserver(pmSched);['viewComp','viewNamer'].forEach(function(id){var rt=document.getElementById(id);if(rt)pmObs.observe(rt,{childList:true,subtree:true,characterData:true});});pmRun();}
-  else if(!on&&pmOn){pmOn=false;if(pmObs){pmObs.disconnect();pmObs=null;}
-    pmNodes.forEach(function(n){if(n.__pm&&n.nodeValue===n.__pm.out)n.nodeValue=n.__pm.orig;n.__pm=null;});pmNodes.clear();
-    pmPh.forEach(function(e){if(e.__pmph!==undefined){e.setAttribute('placeholder',e.__pmph);e.__pmph=undefined;}});pmPh.clear();}
+  var want=(look==='promax'||look==='jpromax')?look:'';
+  if(want===pmStyle)return;
+  if(pmStyle)pmRevert();
+  pmStyle=want;
+  if(want){pmOn=true;pmObs=new MutationObserver(pmSched);['viewComp','viewNamer'].forEach(function(id){var rt=document.getElementById(id);if(rt)pmObs.observe(rt,{childList:true,subtree:true,characterData:true});});pmRun();}
 }
 applyStyle();
 function fxActive(){return fxOn&&FXSTYLES.includes(look);}
