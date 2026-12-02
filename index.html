@@ -1052,6 +1052,8 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
 .msugl button:hover,.msugl button:focus-visible{border-color:var(--accent);color:var(--accent)}
 .hsw{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer}
 .hsw input{margin:0}
+.card.loading .thumb::after{content:"載入中…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);pointer-events:none}
+.card.loading .thumb{position:relative}
 </style>
 </head>
 <body>
@@ -1600,12 +1602,18 @@ function thumbFrom(src,w,h){
   return new Promise(res=>t.toBlob(b=>res(b?URL.createObjectURL(b):null),'image/png'));
 }
 let thumbQ=Promise.resolve();
+let thumbBroken=false;   /* set after one timeout: this browser can't make small previews, so show full images */
 function queueThumb(it){
   if(!it.file||it.thumb||it.thumbPending)return;
+  if(thumbBroken){it.thumbFail=true;const im=el.grid.querySelector('.card[data-id="'+it.id+'"] img');if(im)im.src=it.url;return;}
   it.thumbPending=true;
   thumbQ=thumbQ.then(async()=>{
     let u=null;
-    try{const bmp=await createImageBitmap(it.file);u=await thumbFrom(bmp,bmp.width,bmp.height);if(bmp.close)bmp.close();}catch(_){}
+    if(thumbBroken){it.thumbPending=false;it.thumbFail=true;const im0=el.grid.querySelector('.card[data-id="'+it.id+'"] img');if(im0)im0.src=it.url;return;}
+    /* never let one slow or stuck image hold up the queue: after 4 s fall back to the full image */
+    const make=(async()=>{const bmp=await createImageBitmap(it.file);const t=await thumbFrom(bmp,bmp.width,bmp.height);if(bmp.close)bmp.close();return t;})();
+    let late=false;try{u=await Promise.race([make,new Promise(res=>setTimeout(()=>{late=true;res(null);},4000))]);}catch(_){}
+    if(late&&!u)thumbBroken=true;
     it.thumbPending=false;
     if(u)it.thumb=u;else it.thumbFail=true;
     const im=el.grid.querySelector('.card[data-id="'+it.id+'"] img');
@@ -1622,7 +1630,10 @@ function renderGrid(){
       (it.file?'<button class="thumb" type="button" aria-label="放大並輸入形容"><img alt="" draggable="false"></button>'
               :'<button class="thumb slot" type="button">＋ 放入圖片</button>')+
       '<div class="cname"></div>';
-    if(it.file){const im=c.querySelector('img');if(it.thumb)im.src=it.thumb;else if(it.thumbFail)im.src=it.url;else queueThumb(it);}
+    if(it.file){const im=c.querySelector('img');
+      im.addEventListener('error',()=>{if(it.url&&im.getAttribute('src')!==it.url){it.thumb=null;it.thumbFail=true;im.src=it.url;}});
+      im.addEventListener('load',()=>c.classList.remove('loading'));
+      if(it.thumb)im.src=it.thumb;else if(it.thumbFail)im.src=it.url;else{c.classList.add('loading');queueThumb(it);}}
     el.grid.appendChild(c);
   }
   const add=document.createElement('button');
