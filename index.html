@@ -1636,7 +1636,7 @@ async function decodeBmp(blob){
   for(const im of Array.from(document.images)){if(im.complete&&im.naturalWidth&&urls.includes(im.src)){try{return toCanvas0(im);}catch(_){}}}
   try{buf=await blob.arrayBuffer();}catch(_){}
   if(!buf)for(const u of urls){try{buf=await (await fetch(u)).arrayBuffer();break;}catch(_){}}
-  if(!buf){for(const u of urls){try{return toCanvas0(await loadImgEl(u));}catch(_){}}throw new Error('檔案已經讀不到了（手機可能已收回這個檔案的權限），請把這張圖片移除後重新選擇');}
+  if(!buf){for(const u of urls){try{return toCanvas0(await loadImgEl(u));}catch(_){}}throw new Error('檔案讀不到了，可能是瀏覽器暫存空間不足（可以清除瀏覽器快取後再試），或手機收回了這個檔案的權限；請把這張圖片移除後重新選擇');}
   type=sniffType(new Uint8Array(buf,0,Math.min(12,buf.byteLength)))||type;
   const fresh=new Blob([buf],{type:type||'image/png'});
   try{return await createImageBitmap(fresh);}catch(_){}
