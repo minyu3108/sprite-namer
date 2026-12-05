@@ -250,7 +250,9 @@ section.panel,.cgroup{scroll-margin-top:64px}
 .ctop .x{border:0;background:transparent;cursor:pointer;width:28px;height:28px;border-radius:6px;color:var(--muted);font-size:16px}
 .ctop .x:hover{background:var(--line);color:var(--ink)}
 .thumb{border:0;padding:0;margin:0;background:repeating-conic-gradient(color-mix(in srgb,var(--ink) 22%,var(--panel)) 0 25%,color-mix(in srgb,var(--ink) 7%,var(--panel)) 0 50%) 0 0/16px 16px;cursor:zoom-in;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;width:100%}
-.thumb img{max-width:100%;max-height:100%;object-fit:contain;display:block;-webkit-user-drag:none}
+.thumb:not(.slot){position:relative;overflow:hidden}
+/* absolute fill: does not depend on resolving a % height inside an aspect-ratio button (some embedded browsers get that wrong and draw the image 0 px tall) */
+.thumb img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;display:block;-webkit-user-drag:none}
 .thumb.slot{background:transparent;border-bottom:0;color:var(--muted);font-size:13px;cursor:pointer;border:1px dashed var(--line);margin:8px;width:auto;border-radius:8px;flex:1;min-height:110px}
 .thumb.slot:hover{border-color:var(--accent);color:var(--accent)}
 .cname{font-family:var(--mono);font-size:12px;padding:6px 10px 8px;word-break:break-all;cursor:pointer}
@@ -1054,6 +1056,26 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
 .hsw input{margin:0}
 .card.loading .thumb::after{content:"載入中…";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);pointer-events:none}
 .card.loading .thumb{position:relative}
+/* cut-out: several background swatches, frame bar, folded advanced settings */
+.cutsws{display:inline-flex;gap:4px;flex-wrap:wrap;align-items:center}
+.cutsws .cutsw{padding:0;cursor:pointer}
+.cutsws .cutsw:only-child{cursor:default}
+.cutframes{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px}
+.cutframes input[type=range]{flex:1 1 160px;min-width:120px}
+.cutframes .hint{margin:0;min-width:4.5em;font-variant-numeric:tabular-nums}
+.cutframes select{font:inherit;font-size:13px}
+.cutadv{border-top:1px solid var(--line);padding-top:6px}
+.cutadv>summary{padding:4px 2px;font-weight:600}
+.cutadv>summary span{font-weight:400;margin-left:6px}
+.cutadv[open]>summary{margin-bottom:2px}
+.cutmode{display:flex;flex-wrap:wrap;gap:8px 20px;padding:4px 4px 0}
+.cutmode .check,.cutadv .cutchecks .check{font-size:13px}
+.cutmode select{font:inherit;font-size:13px;margin-left:6px}
+.cutadv .cm-flat .hint{margin:6px 4px 0;font-size:12px}
+.cutadv .cm-flat .hint .btn{margin-left:8px}
+.cutadv .cutchecks{align-items:center}
+.cutadv [hidden]{display:none!important}
+:root[data-style="sticker"] .cutadv{border-top:2px dashed var(--edge,var(--line))}
 </style>
 </head>
 <body>
@@ -1295,7 +1317,7 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
     <div class="mhead"><span id="cutPos">去背</span>
       <span class="cutbtns"><button class="btn" id="cutCancel" type="button">取消</button><button class="btn primary" id="cutApply" type="button">套用</button><button class="btn" id="cutNext" type="button">套用並下一張</button></span></div>
     <div class="cutacts">
-      <span class="cutbg">背景色 <span class="cutsw" id="cutSw"></span> <button class="btn" id="cutAuto" type="button">自動取樣</button> <label class="tl"><input type="radio" name="cutTool" value="pick"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg> 吸取背景色</label></span>
+      <span class="cutbg">背景色 <span class="cutsws" id="cutSws"></span> <button class="btn" id="cutAuto" type="button">自動取樣</button> <button class="btn" id="cutSmart" type="button" title="從圖片四周找出所有背景色（背景有兩種以上顏色、漸層或陰影時用）">智慧取樣</button> <label class="tl"><input type="radio" name="cutTool" value="pick"><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/></svg> 吸取背景色</label></span>
       <span class="cutbtns2">
         <button class="btn" id="cutRestoreOrig" type="button" hidden>還原成原圖</button>
         <label class="check"><input type="checkbox" id="cutAllOv"> 連筆刷一併套用</label>
@@ -1303,6 +1325,13 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
       </span>
     </div>
     <div class="cutstage t-pan" id="cutStage"><canvas id="cutCv" width="1" height="1"></canvas></div>
+    <div class="cutframes" id="cutFrames" hidden>
+      <button class="btn" id="cutPlay" type="button">暫停</button>
+      <input type="range" id="cutFs" min="0" max="0" value="0" aria-label="影格">
+      <span class="hint" id="cutFl"></span>
+      <label class="check"><input type="checkbox" id="cutAllF" checked> 筆刷套用全部影格</label>
+      <label class="check">輸出 <select id="cutAFmt"><option value="apng">APNG（保留半透明，推薦）</option><option value="gif">GIF（透明只有有或無）</option></select></label>
+    </div>
     <div class="cutinfo"><span class="hint" id="cutMsg"></span><a id="vidLink" href="https://youtu.be/j1r6EGAP7hk" rel="noopener noreferrer">去背示範影片</a></div>
     <div class="cuttools" role="group" aria-label="工具">
       <div class="tg">
@@ -1316,15 +1345,42 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
       </div>
     </div>
     <div class="cutopts cutsliders">
-      <label class="rg">容許誤差 <b id="cutTolV"></b><input type="range" id="cutTol" min="0" max="100" value="18"></label>
-      <label class="rg">邊緣收縮 <b id="cutErV"></b><input type="range" id="cutEr" min="0" max="4" value="0"></label>
-      <label class="rg">羽化 <b id="cutFeV"></b><input type="range" id="cutFe" min="0" max="4" value="0"></label>
-      <label class="rg">筆刷大小 <b id="cutBrV"></b><input type="range" id="cutBr" min="4" max="120" value="28"></label>
+      <label class="rg">容許誤差 <b></b><input type="range" id="cutTol" min="0" max="100" value="18" data-u=""></label>
+      <label class="rg">筆刷大小 <b></b><input type="range" id="cutBr" min="4" max="120" value="28"></label>
+      <label class="rg">邊緣收縮 <b></b><input type="range" id="cutEr" min="0" max="4" value="0"></label>
+      <label class="rg">邊緣強化（去白邊） <b></b><input type="range" id="cutEg" min="0" max="8" value="0"></label>
     </div>
     <div class="cutopts cutchecks">
       <label class="check"><input type="checkbox" id="cutSoft" checked> 半透明去色</label>
-      <label class="check"><input type="checkbox" id="cutContig"> 只去外圍相連的背景（不動內部同色區域）</label>
+      <label class="check"><input type="checkbox" id="cutContig"> 只去外圍相連的背景（從圖片邊緣往內去，被線條圍住的地方不動；線條有缺口會漏進去）</label>
     </div>
+    <details class="cutadv" id="cutAdv">
+      <summary>進階設定<span id="cutAdvN"></span></summary>
+      <div class="cutopts cutsliders">
+        <label class="rg">羽化 <b></b><input type="range" id="cutFe" min="0" max="4" value="0"></label>
+        <label class="rg">清除雜點 <b></b><input type="range" id="cutSp" min="0" max="300" value="0" data-u=" 像素"></label>
+        <label class="rg">雜訊平滑（顆粒背景） <b></b><input type="range" id="cutNs" min="0" max="4" value="0"></label>
+        <label class="rg cm-prot" hidden>主體補縫 <b></b><input type="range" id="cutPg" min="0" max="40" value="5"></label>
+      </div>
+      <div class="cutopts cutmode">
+        <label class="check">判斷方式 <select id="cutMode"><option value="rgb">顏色距離（一般）</option><option value="hue">色相（綠幕／藍幕）</option><option value="flat">漸層背景（點背景擴張）</option></select></label>
+      </div>
+      <div class="cutopts cutsliders cm-hue" hidden>
+        <label class="rg">色相寬度 <b></b><input type="range" id="cutHw" min="5" max="90" value="40" data-u="°"></label>
+        <label class="rg">最低飽和度 <b></b><input type="range" id="cutSm" min="0" max="80" value="25" data-u="%"></label>
+        <label class="rg">黑白灰容許誤差 <b></b><input type="range" id="cutAt" min="0" max="100" value="24" data-u=""></label>
+      </div>
+      <div class="cutopts cm-flat" hidden>
+        <div class="cutsliders"><label class="rg">平坦度門檻 <b></b><input type="range" id="cutGt" min="5" max="80" value="25" data-u=""></label></div>
+        <p class="hint">用「吸取背景色」在背景上點一下（漸層背景可以多點幾處），會沿著沒有線條、顏色平緩變化的地方擴張，碰到線條就停。擴張到主體裡時調小門檻。<button class="btn" id="cutClrSeed" type="button">清除點過的位置</button></p>
+      </div>
+      <div class="cutopts cutchecks">
+        <label class="check"><input type="checkbox" id="cutMulti"> 吸色時累加多色（點色塊可移除）</label>
+        <label class="check"><input type="checkbox" id="cutProt"> 保護主體（會補起線條的小缺口，人物內部一律保留）</label>
+        <label class="check"><input type="checkbox" id="cutHard"> 硬邊（不留半透明，適合像素圖或 GIF）</label>
+        <button class="btn" id="cutAdvReset" type="button">進階設定還原預設</button>
+      </div>
+    </details>
   </div>
 </div>
 
@@ -1602,7 +1658,8 @@ function thumbFrom(src,w,h){
   return new Promise(res=>t.toBlob(b=>res(b?URL.createObjectURL(b):null),'image/png'));
 }
 let thumbQ=Promise.resolve();
-let thumbBroken=false;   /* set after one timeout: this browser can't make small previews, so show full images */
+let thumbBroken=false;
+try{if(window.top!==window.self)thumbBroken=true;}catch(_){thumbBroken=true;}  /* opened inside Claude (embedded): show the original images, like the zoom view does */   /* set after one timeout: this browser can't make small previews, so show full images */
 function queueThumb(it){
   if(!it.file||it.thumb||it.thumbPending)return;
   if(thumbBroken){it.thumbFail=true;const im=el.grid.querySelector('.card[data-id="'+it.id+'"] img');if(im)im.src=it.url;return;}
@@ -1633,7 +1690,7 @@ function renderGrid(){
     if(it.file){const im=c.querySelector('img');
       im.addEventListener('error',()=>{if(it.url&&im.getAttribute('src')!==it.url){it.thumb=null;it.thumbFail=true;im.src=it.url;}});
       im.addEventListener('load',()=>c.classList.remove('loading'));
-      if(it.thumb)im.src=it.thumb;else if(it.thumbFail)im.src=it.url;else{c.classList.add('loading');queueThumb(it);}}
+      if(it.thumb)im.src=it.thumb;else if(it.thumbFail||thumbBroken){it.thumbFail=true;im.src=it.url;}else{c.classList.add('loading');queueThumb(it);setTimeout(()=>{if(c.classList.contains('loading')&&im.getAttribute('src')!==it.url){it.thumbFail=true;im.src=it.url;}},6000);}}
     el.grid.appendChild(c);
   }
   const add=document.createElement('button');
@@ -3349,70 +3406,6 @@ cmp.groups.addEventListener('click',e=>{
 });
 
 /* ---------- background removal (去背) ---------- */
-/* Pure part: returns an alpha array. Works on RGBA bytes, no DOM. */
-function cutAlpha(data,w,h,o){
-  const n=w*h,bgm=new Uint8Array(n),t=o.tol*4.41,t2=t*t,br=o.bg[0],bgc=o.bg[1],bb=o.bg[2];
-  const isBg=i=>{const k=i*4;if(data[k+3]<8)return true;const a=data[k]-br,b=data[k+1]-bgc,c=data[k+2]-bb;return a*a+b*b+c*c<=t2;};
-  if(o.contig){
-    const st=new Int32Array(n);let sp=0;
-    const push=i=>{if(!bgm[i]&&isBg(i)){bgm[i]=1;st[sp++]=i;}};
-    for(let x=0;x<w;x++){push(x);push((h-1)*w+x);}
-    for(let y=0;y<h;y++){push(y*w);push(y*w+w-1);}
-    while(sp){
-      const i=st[--sp],x=i%w;
-      if(x>0)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<n-w)push(i+w);
-    }
-  }else for(let i=0;i<n;i++)bgm[i]=isBg(i)?1:0;
-  let A=new Uint8Array(n),sr=null;
-  if(o.soft){
-    /* soft alpha + un-mixed colour for EVERY pixel; the selection decides where it is used */
-    const SA=new Uint8Array(n),SR=new Uint8Array(n*3),bg=o.bg;
-    for(let i=0;i<n;i++){
-      const k=i*4,pa=data[k+3];let a=0;
-      for(let c=0;c<3;c++){
-        const pp=data[k+c],q=bg[c];
-        const v=pp>q?(pp-q)/Math.max(1,255-q):(pp<q?(q-pp)/Math.max(1,q):0);
-        if(v>a)a=v;
-      }
-      SA[i]=Math.round(a*pa);
-      for(let c=0;c<3;c++)SR[i*3+c]=a>0?Math.max(0,Math.min(255,Math.round(bg[c]+(data[k+c]-bg[c])/a))):data[k+c];
-    }
-    /* selection weight 0..255: grown by 邊緣收縮, blurred by 羽化 */
-    let W=new Uint8Array(n);for(let i=0;i<n;i++)W[i]=bgm[i]?255:0;
-    const g1=o.erode|0,g2=o.feather|0;
-    if(g1>0){
-      const T=new Uint8Array(n);
-      for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0;const a0=Math.max(0,x-g1),b0=Math.min(w-1,x+g1);for(let k=a0;k<=b0;k++){const v=W[y*w+k];if(v>m)m=v;}T[y*w+x]=m;}
-      for(let y=0;y<h;y++){const a0=Math.max(0,y-g1),b0=Math.min(h-1,y+g1);for(let x=0;x<w;x++){let m=0;for(let k=a0;k<=b0;k++){const v=T[k*w+x];if(v>m)m=v;}W[y*w+x]=m;}}
-    }
-    if(g2>0){
-      const T=new Uint8Array(n);
-      for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=0,c=0;const a0=Math.max(0,x-g2),b0=Math.min(w-1,x+g2);for(let k=a0;k<=b0;k++){t+=W[y*w+k];c++;}T[y*w+x]=t/c;}
-      for(let y=0;y<h;y++){const a0=Math.max(0,y-g2),b0=Math.min(h-1,y+g2);for(let x=0;x<w;x++){let t=0,c=0;for(let k=a0;k<=b0;k++){t+=T[k*w+x];c++;}W[y*w+x]=t/c;}}
-    }
-    sr=new Uint8Array(n*3);
-    for(let i=0;i<n;i++){
-      const k=i*4,pa=data[k+3],w1=W[i]/255;
-      A[i]=Math.round(pa+(SA[i]-pa)*w1);
-      for(let c=0;c<3;c++)sr[i*3+c]=W[i]?SR[i*3+c]:data[k+c];
-    }
-    A.rgb=sr;A.sa=SA;A.sr=SR;
-    return A;
-  }else for(let i=0;i<n;i++)A[i]=bgm[i]?0:data[i*4+3];
-  const r1=o.erode|0,r2=o.feather|0;
-  if(r1>0){
-    const T=new Uint8Array(n);
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=255;const a=Math.max(0,x-r1),b=Math.min(w-1,x+r1);for(let k=a;k<=b;k++){const v=A[y*w+k];if(v<m)m=v;}T[y*w+x]=m;}
-    for(let y=0;y<h;y++){const a=Math.max(0,y-r1),b=Math.min(h-1,y+r1);for(let x=0;x<w;x++){let m=255;for(let k=a;k<=b;k++){const v=T[k*w+x];if(v<m)m=v;}A[y*w+x]=m;}}
-  }
-  if(r2>0){
-    const T=new Uint8Array(n);
-    for(let y=0;y<h;y++)for(let x=0;x<w;x++){let s=0,c=0;const a=Math.max(0,x-r2),b=Math.min(w-1,x+r2);for(let k=a;k<=b;k++){s+=A[y*w+k];c++;}T[y*w+x]=s/c;}
-    for(let y=0;y<h;y++){const a=Math.max(0,y-r2),b=Math.min(h-1,y+r2);for(let x=0;x<w;x++){let s=0,c=0;for(let k=a;k<=b;k++){s+=T[k*w+x];c++;}A[y*w+x]=s/c;}}
-  }
-  if(sr)A.rgb=sr;
-  return A;
-}
 /* Guess the background colour from the four corners (most common among them). */
 function cutGuessBg(data,w,h){
   const pts=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]].map(([x,y])=>{
@@ -3425,13 +3418,258 @@ function cutGuessBg(data,w,h){
   for(const p of pts){let n=0;for(const q of pts)if(Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<30)n++;if(n>bn){bn=n;best=p;}}
   return best.map(Math.round);
 }
-const cut={modal:$('#cutModal'),cv:$('#cutCv'),stage:$('#cutStage'),msg:$('#cutMsg'),it:null,w:0,h:0,src:null,res:null,rctx:null,out:null,
-  autoA:null,ov:null,undo:[],redo:[],bg:[255,255,255],bgAuto:true,tool:'pan',z:1,ox:0,oy:0,W:1,H:1,d:1,mx:-1e4,my:-1e4,raf:0,stroke:null,pan:null};
-const cutOpts=()=>({bg:cut.bg,tol:+$('#cutTol').value,contig:$('#cutContig').checked,erode:+$('#cutEr').value,feather:+$('#cutFe').value,soft:$('#cutSoft').checked});
-function cutLabels(){
-  $('#cutTolV').textContent=$('#cutTol').value;$('#cutErV').textContent=$('#cutEr').value+' px';$('#cutFeV').textContent=$('#cutFe').value+' px';$('#cutBrV').textContent=$('#cutBr').value+' px';
-  $('#cutSw').style.background='rgb('+cut.bg.join(',')+')';
+/* advanced background removal (ported from the stand-alone image editor): several background colours, hue (green screen) mode,
+   gradient flood, noise smoothing, edge de-fringe, speck removal, subject protection. Pure functions on RGBA bytes. */
+const CX=(()=>{
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const T=new Float64Array(3);
+function r2h(r,g,b){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60}T[0]=h;T[1]=s;T[2]=l}
+function borderPal(data,w,h){const b=Math.max(3,Math.round(Math.min(w,h)*.03)),P=[],st=Math.max(1,Math.floor(w*h/60000));let c0=0;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){if(!(x<b||y<b||x>=w-b||y>=h-b)||(c0++)%st)continue;const k=(y*w+x)*4;if(data[k+3]>=8)P.push([data[k],data[k+1],data[k+2]])}
+ if(!P.length)return{keys:[cutGuessBg(data,w,h)],tol:18};
+ const D=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2;let C=[P[0]];
+ while(C.length<10){let bi=-1,bd=0;for(let i=0;i<P.length;i+=3){let d=1e9;for(const q of C)d=Math.min(d,D(P[i],q));if(d>bd){bd=d;bi=i}}if(bd<900||bi<0)break;C.push(P[bi].slice())}
+ let G;for(let it=0;it<5;it++){G=C.map(()=>[0,0,0,0,0]);for(const p of P){let bj=0,bd=1e9;C.forEach((q,j)=>{const e=D(p,q);if(e<bd){bd=e;bj=j}});const g=G[bj];g[0]+=p[0];g[1]+=p[1];g[2]+=p[2];g[3]++;g[4]+=bd}C=C.map((q,j)=>G[j][3]?[G[j][0]/G[j][3],G[j][1]/G[j][3],G[j][2]/G[j][3]]:q)}
+ const keys=[];let rm=0;G.forEach((g,j)=>{if(g[3]>=P.length*.02){keys.push(C[j].map(Math.round));rm=Math.max(rm,Math.sqrt(g[4]/g[3]))}});
+ return{keys:keys.length?keys:[C[0].map(Math.round)],tol:cl(Math.ceil((rm*2+10)/4.41),12,40)}}
+
+function smoothRGB(data,w,h,r){const n=w*h,o=new Uint8ClampedArray(data),t=new Float32Array(n*3),k2=2*r+1;
+ for(let y=0;y<h;y++){const b=y*w;for(let x=0;x<w;x++){let a0=0,a1=0,a2=0;for(let k=-r;k<=r;k++){const xx=x+k<0?0:x+k>=w?w-1:x+k,i=(b+xx)*4;a0+=data[i];a1+=data[i+1];a2+=data[i+2]}const j=(b+x)*3;t[j]=a0/k2;t[j+1]=a1/k2;t[j+2]=a2/k2}}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a0=0,a1=0,a2=0;for(let k=-r;k<=r;k++){const yy=y+k<0?0:y+k>=h?h-1:y+k,j=(yy*w+x)*3;a0+=t[j];a1+=t[j+1];a2+=t[j+2]}const i=(y*w+x)*4;o[i]=a0/k2;o[i+1]=a1/k2;o[i+2]=a2/k2}
+ return o}
+function dilDisk(P,w,h,r){const n=w*h,INF=60000,d=new Uint16Array(n),R3=r*3;
+ for(let i=0;i<n;i++)d[i]=P[i]?0:INF;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let v=d[i];if(!v)continue;
+  if(x>0&&d[i-1]+3<v)v=d[i-1]+3;if(y>0){const u=i-w;if(d[u]+3<v)v=d[u]+3;if(x>0&&d[u-1]+4<v)v=d[u-1]+4;if(x<w-1&&d[u+1]+4<v)v=d[u+1]+4}d[i]=v}
+ for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;let v=d[i];if(!v)continue;
+  if(x<w-1&&d[i+1]+3<v)v=d[i+1]+3;if(y<h-1){const u=i+w;if(d[u]+3<v)v=d[u]+3;if(x<w-1&&d[u+1]+4<v)v=d[u+1]+4;if(x>0&&d[u-1]+4<v)v=d[u-1]+4}d[i]=v}
+ const D=new Uint8Array(n);for(let i=0;i<n;i++)D[i]=d[i]<=R3?255:0;return D}
+function flatMask(data,w,h,seeds,gtv){const n=w*h;if(!seeds||!seeds.length)return null;
+ const gt=gtv/10,g2t=gt*gt;
+ const blur=c=>{let a=new Float32Array(n),b=new Float32Array(n);for(let i=0;i<n;i++)a[i]=data[i*4+c];
+  for(let p=0;p<2;p++){
+   for(let y=0;y<h;y++){const o=y*w;for(let x=0;x<w;x++){let t=0;for(let k=-2;k<=2;k++){const xx=x+k<0?0:x+k>=w?w-1:x+k;t+=a[o+xx]}b[o+x]=t/5}}
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=0;for(let k=-2;k<=2;k++){const yy=y+k<0?0:y+k>=h?h-1:y+k;t+=b[yy*w+x]}a[y*w+x]=t/5}}
+  return a};
+ const ch=[blur(0),blur(1),blur(2)],E=new Uint8Array(n);
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x;let g2=0;
+  for(let c=0;c<3;c++){const a=ch[c],gx=(a[i-w+1]+2*a[i+1]+a[i+w+1]-a[i-w-1]-2*a[i-1]-a[i+w-1])/8,gy=(a[i+w-1]+2*a[i+w]+a[i+w+1]-a[i-w-1]-2*a[i-w]-a[i-w+1])/8;g2+=gx*gx+gy*gy}
+  if(g2>=g2t)E[i]=255}
+ sep(E,w,h,1,0);                                   /* 線條往外胖 1 格，補小缺口 */
+ const FB=new Uint8Array(n),st=new Int32Array(n);
+ for(const [sx,sy] of seeds){let s0=-1;
+  for(let r=0;r<=4&&s0<0;r++)for(let dy=-r;dy<=r&&s0<0;dy++)for(let dx=-r;dx<=r;dx++){const x=sx+dx,y=sy+dy;if(x<0||y<0||x>=w||y>=h)continue;const i=y*w+x;if(!E[i]){s0=i;break}}
+  if(s0<0||FB[s0])continue;let sp=0;st[sp++]=s0;FB[s0]=1;
+  while(sp){const i=st[--sp],x=i%w;
+   if(x>0&&!E[i-1]&&!FB[i-1]){FB[i-1]=1;st[sp++]=i-1}if(x<w-1&&!E[i+1]&&!FB[i+1]){FB[i+1]=1;st[sp++]=i+1}
+   if(i>=w&&!E[i-w]&&!FB[i-w]){FB[i-w]=1;st[sp++]=i-w}if(i<n-w&&!E[i+w]&&!FB[i+w]){FB[i+w]=1;st[sp++]=i+w}}}
+  /* 背景邊緣的「暈圈」：線條旁被梯度擋掉、但顏色仍接近背景的像素，往外補長幾格 */
+ {const T2=(14+gt*6)**2,RF=new Uint8Array(n*3);let fr=[];
+  for(let i=0;i<n;i++){if(!FB[i])continue;const x=i%w;
+   if((x>0&&!FB[i-1])||(x<w-1&&!FB[i+1])||(i>=w&&!FB[i-w])||(i<n-w&&!FB[i+w])){RF[i*3]=ch[0][i];RF[i*3+1]=ch[1][i];RF[i*3+2]=ch[2][i];fr.push(i)}}
+  for(let it=0;it<6&&fr.length;it++){const nx=[];
+   for(let a=0;a<fr.length;a++){const i=fr[a],x=i%w,y=(i-x)/w,r0=RF[i*3],g0=RF[i*3+1],b0=RF[i*3+2];
+    for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const j=yy*w+xx;if(FB[j]||data[j*4+3]<8)continue;
+     const k=j*4;if((data[k]-r0)**2+(data[k+1]-g0)**2+(data[k+2]-b0)**2<=T2){FB[j]=1;RF[j*3]=r0;RF[j*3+1]=g0;RF[j*3+2]=b0;nx.push(j)}}}
+   fr=nx}}
+ return FB}
+function subj(data,w,h,FB,K,tolv,pgv){const n=w*h,thr=(tolv*4.41*1.3)**2,F=new Uint8Array(n);
+ for(let i=0;i<n;i++){const k=i*4;if(data[k+3]<8||(FB&&FB[i]))continue;let far=1;for(const q of K)if((data[k]-q[0])**2+(data[k+1]-q[1])**2+(data[k+2]-q[2])**2<=thr){far=0;break}F[i]=far}
+ const L=new Int32Array(n),st=new Int32Array(n),sz=[0],ce=[0],bb=[null],x0=w*.25,x1=w*.75,y0=h*.25,y1=h*.75;let nc=0;
+ for(let s0=0;s0<n;s0++){if(!F[s0]||L[s0])continue;nc++;let sp=0,c=0,cc=0,bx0=w,bx1=0,by0=h,by1=0;st[sp++]=s0;L[s0]=nc;
+  while(sp){const i=st[--sp],x=i%w,y=(i-x)/w;c++;if(x>=x0&&x<x1&&y>=y0&&y<y1)cc++;if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y;
+   if(x>0&&F[i-1]&&!L[i-1]){L[i-1]=nc;st[sp++]=i-1}if(x<w-1&&F[i+1]&&!L[i+1]){L[i+1]=nc;st[sp++]=i+1}if(y>0&&F[i-w]&&!L[i-w]){L[i-w]=nc;st[sp++]=i-w}if(y<h-1&&F[i+w]&&!L[i+w]){L[i+w]=nc;st[sp++]=i+w}}
+  sz.push(c);ce.push(cc);bb.push([bx0,bx1,by0,by1])}
+ const best=Math.max(0,...ce),keep=new Uint8Array(nc+1);let X0=w,X1=0,Y0=h,Y1=0;
+ for(let c=1;c<=nc;c++)if(sz[c]>=n*.002&&ce[c]>0&&ce[c]>=best*.2){keep[c]=1;const b=bb[c];X0=Math.min(X0,b[0]);X1=Math.max(X1,b[1]);Y0=Math.min(Y0,b[2]);Y1=Math.max(Y1,b[3])}
+ /* 主體範圍內的小零件（手、愛心、腮紅…）一起保留 */
+ if(X1>X0){const ex=.05*Math.max(X1-X0,Y1-Y0);
+  for(let c=1;c<=nc;c++){if(keep[c]||sz[c]<n*.0003)continue;const b=bb[c],cx=(b[0]+b[1])/2,cy=(b[2]+b[3])/2;if(cx>=X0-ex&&cx<=X1+ex&&cy>=Y0-ex&&cy<=Y1+ex)keep[c]=1}}
+ const P=new Uint8Array(n);for(let i=0;i<n;i++)if(L[i]&&keep[L[i]])P[i]=1;
+ /* 填洞：線條圍起來的內部（含和背景同色的白色）也算主體。
+    ①小補縫：線條膨脹 r1 後仍被圍住的區域＝內部（再把多算的外圈長回去，邊緣不會多出白框）
+    ②大缺口：用膨脹 r 後仍被圍住的「大塊區域」當內部核心，再往外長回 r 格 */
+ const r=Math.round(pgv*Math.min(w,h)/1000),r1=Math.max(1,Math.round(r*.35));
+ const q=new Int32Array(n);
+ const flood=(blk,E)=>{let qh=0,qt=0;const push=i=>{if(!E[i]&&!blk[i]){E[i]=1;q[qt++]=i}};
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+  while(qh<qt){const i=q[qh++],x=i%w;if(x>0)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<n-w)push(i+w)}};
+ const grow=(M,fr,steps)=>{for(let it=0;it<steps*1.25&&fr.length;it++){const nx=[];for(let a=0;a<fr.length;a++){const i=fr[a],x=i%w,y=(i-x)/w;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;if((it&1)&&dx&&dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const j=yy*w+xx;if(!M[j]&&!P[j]){M[j]=1;nx.push(j)}}}
+   fr=nx}};
+ const R=new Uint8Array(n);
+ if(r>0){
+  {const D=dilDisk(P,w,h,r1);
+   const E=new Uint8Array(n);flood(D,E);const fr=[];for(let i=0;i<n;i++)if(E[i])fr.push(i);grow(E,fr,r1);
+   for(let i=0;i<n;i++)R[i]=E[i]?0:1}
+  {const D=dilDisk(P,w,h,r);
+   const E=new Uint8Array(n);flood(D,E);const fr=[];
+   for(let i=0;i<n;i++)if(!D[i]&&!E[i]){R[i]=1;fr.push(i)}
+   grow(R,fr,r)}}
+ for(let i=0;i<n;i++)if(P[i])R[i]=1;
+ return R}
+function sep(W,w,h,r,f){const T2=new Uint8Array(w*h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0,s=0,c=0;for(let k=Math.max(0,x-r);k<=Math.min(w-1,x+r);k++){const v=W[y*w+k];if(v>m)m=v;s+=v;c++}T2[y*w+x]=f?s/c:m}
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){let m=0,s=0,c=0;for(let k=Math.max(0,y-r);k<=Math.min(h-1,y+r);k++){const v=T2[k*w+x];if(v>m)m=v;s+=v;c++}W[y*w+x]=f?s/c:m}}
+function alpha(data,w,h,o){const n=w*h,K=o.keys,t2=(o.tol*4.41)**2,hue=o.mode==='hue',ht=Math.max(1,o.hw),smin=o.sm/100,ta2=(o.at*4.41)**2,
+ KH=K.map(k=>{r2h(k[0],k[1],k[2]);return T[0]}),KM=K.map(k=>k[0]>=k[1]&&k[0]>=k[2]?0:k[1]>=k[2]?1:2),
+ /* 色相模式：黑／白／灰（沒有色相）的背景色改用「顏色距離」比對 */
+ KG=K.map(k=>{const M=Math.max(k[0],k[1],k[2]),m=Math.min(k[0],k[1],k[2]);return M<26||(M-m)/M<smin}),
+ C=new Uint8Array(n),SA=new Uint8Array(n),SR=new Uint8Array(n*3);
+ const unmix=(data,k,q,out,oi)=>{let a=0;for(let c=0;c<3;c++){const p=data[k+c],u=q[c],v=p>u?(p-u)/Math.max(1,255-u):p<u?(u-p)/Math.max(1,u):0;if(v>a)a=v}
+  for(let c=0;c<3;c++)out[oi+c]=a>0?cl(Math.round(q[c]+(data[k+c]-q[c])/a),0,255):data[k+c];return a};
+ const sdat=o.SM||data;
+ for(let i=0;i<n;i++){const k=i*4,r=data[k],g=data[k+1],b=data[k+2],pa=data[k+3];let cand=pa<8,a=1;SR[i*3]=r;SR[i*3+1]=g;SR[i*3+2]=b;
+  if(!hue){const r=sdat[k],g=sdat[k+1],b=sdat[k+2];let bd=1e9,bi=0;for(let j=0;j<K.length;j++){const d=(r-K[j][0])**2+(g-K[j][1])**2+(b-K[j][2])**2;if(d<bd){bd=d;bi=j}}
+   if(bd<=t2)cand=true;a=unmix(sdat,k,K[bi],SR,i*3)}
+  else{const M=Math.max(r,g,b),m=Math.min(r,g,b);let dh=999,bj=0;
+   if(M>=26&&(M-m)/M>=smin){r2h(r,g,b);for(let j=0;j<K.length;j++){if(KG[j])continue;let x=Math.abs(T[0]-KH[j]);if(x>180)x=360-x;if(x<dh){dh=x;bj=j}}}
+   if(dh<=ht)cand=true;a=dh<=ht*.6?0:dh>=ht?1:1-(ht-dh)/(ht*.4);
+   if(dh<=ht*1.5){const mx=KM[bj],o2=Math.max(data[k+(mx+1)%3],data[k+(mx+2)%3]);if(data[k+mx]>o2)SR[i*3+mx]=o2}
+   let gb=1e9,gj=-1;for(let j=0;j<K.length;j++){if(!KG[j])continue;const d=(r-K[j][0])**2+(g-K[j][1])**2+(b-K[j][2])**2;if(d<gb){gb=d;gj=j}}
+   if(gj>=0&&gb<=ta2){cand=true;const tmp=[0,0,0],ag=unmix(data,k,K[gj],tmp,0);if(ag<a){a=ag;SR[i*3]=tmp[0];SR[i*3+1]=tmp[1];SR[i*3+2]=tmp[2]}}}
+  if(o.FB&&o.FB[i]){cand=true;a=0}
+  C[i]=cand?1:0;SA[i]=Math.round(a*pa)}
+ let bgm=C;
+ if(o.contig){bgm=new Uint8Array(n);const st=new Int32Array(n);let sp=0;const push=i=>{if(!bgm[i]&&C[i]){bgm[i]=1;st[sp++]=i}};
+  for(let x=0;x<w;x++){push(x);push((h-1)*w+x)}for(let y=0;y<h;y++){push(y*w);push(y*w+w-1)}
+  while(sp){const i=st[--sp],x=i%w;if(x>0)push(i-1);if(x<w-1)push(i+1);if(i>=w)push(i-w);if(i<n-w)push(i+w)}}
+ const W=new Uint8Array(n);for(let i=0;i<n;i++)W[i]=bgm[i]?255:0;
+ if(o.erode>0)sep(W,w,h,o.erode|0,0);if(o.feather>0)sep(W,w,h,o.feather|0,1);
+ const A=new Uint8Array(n),R=o.soft?new Uint8Array(n*3):null;
+ for(let i=0;i<n;i++){const k=i*4,pa=data[k+3],w1=W[i]/255;A[i]=Math.round(pa+((o.soft?SA[i]:0)-pa)*w1);
+  if(R)for(let c=0;c<3;c++)R[i*3+c]=(W[i]||hue)?SR[i*3+c]:data[k+c]}
+ /* 雜訊平滑開啟時：背景內部（離邊緣夠遠）一律完全透明，避免顆粒背景留下半透明斑點 */
+ if(o.SM&&o.soft){const inv=new Uint8Array(n);for(let i=0;i<n;i++)inv[i]=W[i]>127?0:255;sep(inv,w,h,Math.max(1,o.edge|0)+1,0);for(let i=0;i<n;i++)if(!inv[i]&&W[i]>127)A[i]=0}
+ /* ===== 邊緣強化：沿著去掉的背景邊緣做「去污染」，把殘留的白邊／背景色邊還原成半透明 ===== */
+ const er=o.edge|0;
+ if(er>0&&R){const PR=o.PR,Wx=new Uint8Array(n);
+  for(let i=0;i<n;i++)Wx[i]=(W[i]>127&&!(PR&&PR[i]))?255:0;           /* 只看「外圍」背景，線條內被保護的區域不算 */
+  const D=Uint8Array.from(Wx);sep(D,w,h,er,0);
+  const FC=new Uint8Array(n*3),got=new Uint8Array(n),band=new Uint8Array(n),q=new Int32Array(n);let qh=0,qt=0;
+  for(let i=0;i<n;i++)if(!Wx[i]&&D[i])band[i]=1;
+  for(let i=0;i<n;i++){if(Wx[i]||band[i]||data[i*4+3]<8)continue;const x=i%w;      /* 核心＝離背景夠遠的主體像素 */
+   if((x>0&&band[i-1])||(x<w-1&&band[i+1])||(i>=w&&band[i-w])||(i<n-w&&band[i+w])){got[i]=1;FC[i*3]=data[i*4];FC[i*3+1]=data[i*4+1];FC[i*3+2]=data[i*4+2];q[qt++]=i}}
+  while(qh<qt){const i=q[qh++],x=i%w,y=(i-x)/w;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const j=yy*w+xx;
+    if(band[j]&&!got[j]){got[j]=1;FC[j*3]=FC[i*3];FC[j*3+1]=FC[i*3+1];FC[j*3+2]=FC[i*3+2];q[qt++]=j}}}
+  /* 每個邊緣像素用「最近的背景像素顏色」當背景色（漸層、顆粒背景也適用） */
+  const BC=new Uint8Array(n*3),gb=new Uint8Array(n);qh=0;qt=0;
+  for(let i=0;i<n;i++){if(!Wx[i])continue;const x=i%w;
+   if((x>0&&band[i-1])||(x<w-1&&band[i+1])||(i>=w&&band[i-w])||(i<n-w&&band[i+w])){gb[i]=1;BC[i*3]=data[i*4];BC[i*3+1]=data[i*4+1];BC[i*3+2]=data[i*4+2];q[qt++]=i}}
+  while(qh<qt){const i=q[qh++],x=i%w,y=(i-x)/w;
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const j=yy*w+xx;
+    if(band[j]&&!gb[j]){gb[j]=1;BC[j*3]=BC[i*3];BC[j*3+1]=BC[i*3+1];BC[j*3+2]=BC[i*3+2];q[qt++]=j}}}
+  const BM=new Uint8Array(n);
+  for(let i=0;i<n;i++){if(!band[i]||!got[i]||!gb[i])continue;const k=i*4,pa=data[k+3];if(pa<8)continue;
+   const p=[data[k],data[k+1],data[k+2]],F=[FC[i*3],FC[i*3+1],FC[i*3+2]],B=[BC[i*3],BC[i*3+1],BC[i*3+2]],fx=F[0]-B[0],fy=F[1]-B[1],fz=F[2]-B[2],f2=fx*fx+fy*fy+fz*fz;
+   if(f2<900)continue;
+   let t=((p[0]-B[0])*fx+(p[1]-B[1])*fy+(p[2]-B[2])*fz)/f2;t=t<0?0:t>1?1:t;
+   const rx=p[0]-(B[0]+t*fx),ry=p[1]-(B[1]+t*fy),rz=p[2]-(B[2]+t*fz);if(Math.sqrt(rx*rx+ry*ry+rz*rz)>60)continue;
+   BM[i]=1;if(t>=.97){A[i]=pa;R[i*3]=p[0];R[i*3+1]=p[1];R[i*3+2]=p[2]}
+   else{A[i]=Math.round(pa*t);R[i*3]=F[0];R[i*3+1]=F[1];R[i*3+2]=F[2]}}
+  A.band=BM}
+ if(o.sp>0){const seen=new Uint8Array(n),st=new Int32Array(n),ls=new Int32Array(n);
+  for(let s0=0;s0<n;s0++){if(seen[s0]||A[s0]<128)continue;let sp=0,c=0;st[sp++]=s0;seen[s0]=1;
+   while(sp){const i=st[--sp],x=i%w;ls[c++]=i;
+    if(x>0&&!seen[i-1]&&A[i-1]>=128){seen[i-1]=1;st[sp++]=i-1}if(x<w-1&&!seen[i+1]&&A[i+1]>=128){seen[i+1]=1;st[sp++]=i+1}
+    if(i>=w&&!seen[i-w]&&A[i-w]>=128){seen[i-w]=1;st[sp++]=i-w}if(i<n-w&&!seen[i+w]&&A[i+w]>=128){seen[i+w]=1;st[sp++]=i+w}}
+   if(c<o.sp)for(let j=0;j<c;j++)A[ls[j]]=0}}
+ A.rgb=R;A.sa=SA;A.sr=SR;return A}
+return {alpha,subj,flatMask,smoothRGB,borderPal};
+})();
+
+/* animated encoders (APNG, GIF), ported from the stand-alone image editor */
+const AENC=(()=>{
+const CT=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=-1;for(const b of u)c=CT[(c^b)&255]^(c>>>8);return(c^-1)>>>0};
+const cat=a=>{const o=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+const u32=(...v)=>{const o=new Uint8Array(v.length*4),d=new DataView(o.buffer);v.forEach((x,i)=>d.setUint32(i*4,x));return o};
+const u16=(...v)=>{const o=new Uint8Array(v.length*2),d=new DataView(o.buffer);v.forEach((x,i)=>d.setUint16(i*2,x));return o};
+const str=s=>new TextEncoder().encode(s);
+const pc=(t,d)=>{const b=cat([str(t),d]);return cat([u32(d.length),b,u32(crc(b))])};
+function pngChunks(u){const o=[];let p=8;const d=new DataView(u.buffer,u.byteOffset);while(p<u.length){const n=d.getUint32(p),t=String.fromCharCode(...u.slice(p+4,p+8));o.push([t,u.slice(p+8,p+8+n)]);p+=12+n}return o}
+const blob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+async function encAPNG(cs,ms){const ch=[];for(const c of cs)ch.push(pngChunks(new Uint8Array(await(await blob(c,'image/png')).arrayBuffer())));
+ const W=cs[0].width,H=cs[0].height,o=[new Uint8Array([137,80,78,71,13,10,26,10]),pc('IHDR',ch[0].find(x=>x[0]==='IHDR')[1]),pc('acTL',u32(cs.length,0))];let sq=0;
+ ch.forEach((cc,i)=>{o.push(pc('fcTL',cat([u32(sq++,W,H,0,0),u16(Math.round(ms[i]),1000),new Uint8Array([0,0])])));
+  for(const[t,d]of cc)if(t==='IDAT')o.push(i?pc('fdAT',cat([u32(sq++),d])):pc('IDAT',d))});
+ o.push(pc('IEND',new Uint8Array(0)));return new Blob([cat(o)],{type:'image/png'})}
+async function encWebpA(cs,ms,q){const W=cs[0].width,H=cs[0].height,fr=[];
+ for(let i=0;i<cs.length;i++){const b=await blob(cs[i],'image/webp',q);if(b.type!=='image/webp')throw Error('此瀏覽器不支援輸出 WebP，請改用 Chrome / Edge。');
+  const u=new Uint8Array(await b.arrayBuffer()),d=new DataView(u.buffer),cc=[];let p=12;
+  while(p<u.length){const t=String.fromCharCode(...u.slice(p,p+4)),n=d.getUint32(p+4,true);if(/^(ALPH|VP8 |VP8L)$/.test(t))cc.push(u.slice(p,p+8+n+(n&1)));p+=8+n+(n&1)}
+  const l3=v=>new Uint8Array([v&255,(v>>8)&255,(v>>16)&255]);
+  const pl=cat([l3(0),l3(0),l3(W-1),l3(H-1),l3(Math.round(ms[i])),new Uint8Array([3]),...cc]);fr.push(cat([str('ANMF'),u32le(pl.length),pl]))}
+ const l3=v=>new Uint8Array([v&255,(v>>8)&255,(v>>16)&255]),vx=cat([new Uint8Array([0x12,0,0,0]),l3(W-1),l3(H-1)]),
+ body=cat([str('WEBP'),str('VP8X'),u32le(10),vx,str('ANIM'),u32le(6),new Uint8Array([255,255,255,0,0,0]),...fr]);
+ return new Blob([cat([str('RIFF'),u32le(body.length),body])],{type:'image/webp'})}
+const u32le=v=>{const o=new Uint8Array(4);new DataView(o.buffer).setUint32(0,v,true);return o};
+function lzw(px){const o=[],clr=256,eoi=257;let nx=258,bits=9,cur=0,nb=0,dict=new Map();
+ const em=c=>{cur|=c<<nb;nb+=bits;while(nb>=8){o.push(cur&255);cur>>>=8;nb-=8}if(c!==clr&&nx>=(1<<bits)&&bits<12)bits++};
+ em(clr);let p=px[0];for(let i=1;i<px.length;i++){const c=px[i],k=p*256+c,v=dict.get(k);
+  if(v!==undefined)p=v;else{em(p);if(nx<4096)dict.set(k,nx++);else{em(clr);dict.clear();nx=258;bits=9}p=c}}
+ em(p);em(eoi);if(nb)o.push(cur&255);return o}
+function encGIF(cs,ms){const W=cs[0].width,H=cs[0].height,ds=cs.map(c=>c.getContext('2d').getImageData(0,0,W,H).data),N=32768,cn=new Uint32Array(N),sr=new Float64Array(N),sg=new Float64Array(N),sb=new Float64Array(N);let tr=0;
+ for(const d of ds)for(let i=0;i<d.length;i+=4){if(d[i+3]<128){tr=1;continue}const k=(d[i]>>3)<<10|(d[i+1]>>3)<<5|d[i+2]>>3;cn[k]++;sr[k]+=d[i];sg[k]+=d[i+1];sb[k]+=d[i+2]}
+ const ks=[...Array(N).keys()].filter(k=>cn[k]).sort((a,b)=>cn[b]-cn[a]).slice(0,255),pal=new Uint8Array(768);
+ ks.forEach((k,i)=>{pal[i*3]=sr[k]/cn[k];pal[i*3+1]=sg[k]/cn[k];pal[i*3+2]=sb[k]/cn[k]});
+ const mp=new Int16Array(N).fill(-1),near=(r,g,b)=>{const k=(r>>3)<<10|(g>>3)<<5|b>>3;if(mp[k]>=0)return mp[k];let bd=1e9,bi=0;for(let i=0;i<ks.length;i++){const d=(pal[i*3]-r)**2+(pal[i*3+1]-g)**2+(pal[i*3+2]-b)**2;if(d<bd){bd=d;bi=i}}return mp[k]=bi};
+ const o=[str('GIF89a'),new Uint8Array([W&255,W>>8,H&255,H>>8,0xF7,0,0]),pal,new Uint8Array([0x21,0xFF,11,...str('NETSCAPE2.0'),3,1,0,0,0])];
+ ds.forEach((d,f)=>{const ix=new Uint8Array(W*H);for(let i=0;i<W*H;i++)ix[i]=d[i*4+3]<128?255:near(d[i*4],d[i*4+1],d[i*4+2]);
+  const cs2=Math.max(2,Math.round(ms[f]/10));o.push(new Uint8Array([0x21,0xF9,4,(2<<2)|tr,cs2&255,cs2>>8,255,0,0x2C,0,0,0,0,W&255,W>>8,H&255,H>>8,0,8]));
+  const z=lzw(ix);for(let i=0;i<z.length;i+=255){const s=z.slice(i,i+255);o.push(new Uint8Array([s.length,...s]))}o.push(new Uint8Array([0]))});
+ o.push(new Uint8Array([0x3B]));return new Blob([cat(o)],{type:'image/gif'})}
+return {apng:encAPNG,gif:encGIF};
+})();
+
+/* Pure part: alpha (and un-mixed colour) for one frame. With the advanced options at their defaults this gives the same result as before. */
+function cutAlpha(data,w,h,o){
+  const keys=o.keys&&o.keys.length?o.keys:[o.bg||[255,255,255]];
+  const SM=o.ns>0?CX.smoothRGB(data,w,h,o.ns|0):null;
+  const FB=o.mode==='flat'?CX.flatMask(data,w,h,o.seeds||[],o.gt):null;
+  const PR=o.prot?CX.subj(SM||data,w,h,FB,keys,o.tol,o.pg):null;
+  const A=CX.alpha(data,w,h,{keys,mode:o.mode==='hue'?'hue':'rgb',tol:o.tol,hw:o.hw,sm:o.sm,at:o.at,sp:o.sp|0,contig:o.contig,erode:o.erode,feather:o.feather,soft:o.soft,edge:o.edge|0,PR,FB,SM});
+  if(PR){const band=A.band,R=A.rgb;for(let i=0;i<w*h;i++)if(PR[i]&&!(band&&band[i])){A[i]=data[i*4+3];if(R){R[i*3]=data[i*4];R[i*3+1]=data[i*4+1];R[i*3+2]=data[i*4+2];}}}
+  return A;
 }
+/* final pixels = manual override (1 erase, 2 restore) on top of the automatic result; od may be the same array as sd */
+function cutCompose(sd,A,ov,hard,od,w,x0,y0,x1,y1){
+  const S=A.rgb;
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const i=y*w+x,m=ov?ov[i]:0,k=i*4;
+    if(m===2){od[k]=sd[k];od[k+1]=sd[k+1];od[k+2]=sd[k+2];od[k+3]=sd[k+3];continue;}
+    let r,g,b,a;
+    if(m===1&&S){const j=i*3;r=A.sr[j];g=A.sr[j+1];b=A.sr[j+2];a=A.sa[i]*sd[k+3]/255;}
+    else if(m===1){r=sd[k];g=sd[k+1];b=sd[k+2];a=0;}
+    else{const j=i*3;r=S?S[j]:sd[k];g=S?S[j+1]:sd[k+1];b=S?S[j+2]:sd[k+2];a=A[i];}
+    if(hard)a=a<128?0:255;
+    od[k]=r;od[k+1]=g;od[k+2]=b;od[k+3]=a;
+  }
+}
+const cut={modal:$('#cutModal'),cv:$('#cutCv'),stage:$('#cutStage'),msg:$('#cutMsg'),it:null,w:0,h:0,frames:[],fi:0,src:null,res:null,rctx:null,out:null,
+  autoA:null,ov:null,undo:[],redo:[],keys:[[255,255,255]],seeds:[],bgAuto:true,tool:'pan',z:1,ox:0,oy:0,W:1,H:1,d:1,mx:-1e4,my:-1e4,raf:0,stroke:null,pan:null,play:true,tm:0};
+/* advanced controls: [id, default]; numbers are range/select values, booleans are checkboxes */
+const CUT_ADV=[['cutFe',0],['cutMode','rgb'],['cutHw',40],['cutSm',25],['cutAt',24],['cutGt',25],['cutNs',0],['cutSp',0],['cutPg',5],['cutMulti',false],['cutProt',false],['cutHard',false]];
+const cutVal=id=>{const e=$('#'+id);return e.type==='checkbox'?e.checked:e.type==='range'?+e.value:e.value;};
+const cutSet=(id,v)=>{const e=$('#'+id);if(e.type==='checkbox')e.checked=!!v;else e.value=v;};
+const cutOpts=()=>({keys:cut.keys,bg:cut.keys[0],tol:+$('#cutTol').value,contig:$('#cutContig').checked,erode:+$('#cutEr').value,feather:+$('#cutFe').value,soft:$('#cutSoft').checked,
+  mode:$('#cutMode').value,hw:+$('#cutHw').value,sm:+$('#cutSm').value,at:+$('#cutAt').value,gt:+$('#cutGt').value,ns:+$('#cutNs').value,edge:+$('#cutEg').value,sp:+$('#cutSp').value,
+  prot:$('#cutProt').checked,pg:+$('#cutPg').value,hard:$('#cutHard').checked,seeds:cut.seeds});
+const cutHex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+function cutLabels(){
+  cut.modal.querySelectorAll('.cutopts label.rg').forEach(l=>{const i=l.querySelector('input'),b=l.querySelector('b');if(i&&b)b.textContent=i.value+(i.dataset.u!==undefined?i.dataset.u:' px');});
+  const sw=$('#cutSws');sw.innerHTML='';
+  cut.keys.forEach((k,i)=>{const s=document.createElement('button');s.type='button';s.className='cutsw';s.style.background='rgb('+k.join(',')+')';s.dataset.i=i;
+    s.title=cut.keys.length>1?'點一下移除這個顏色':'目前的背景色';s.setAttribute('aria-label',s.title+' '+cutHex(k));sw.appendChild(s);});
+  const mode=$('#cutMode').value;
+  cut.modal.querySelectorAll('.cm-hue').forEach(e=>e.hidden=mode!=='hue');
+  cut.modal.querySelectorAll('.cm-flat').forEach(e=>e.hidden=mode!=='flat');
+  cut.modal.querySelectorAll('.cm-prot').forEach(e=>e.hidden=!$('#cutProt').checked);
+  const n=CUT_ADV.filter(([id,d])=>cutVal(id)!==d).length;
+  $('#cutAdvN').textContent=n?'（已調整 '+n+' 項）':'';
+}
+$('#cutSws').addEventListener('click',e=>{const b=e.target.closest('.cutsw');if(!b||cut.keys.length<2)return;cut.keys.splice(+b.dataset.i,1);cut.bgAuto=false;cutSoon();});
 function cutSize(){
   const d=Math.min(window.devicePixelRatio||1,2),r=cut.stage.getBoundingClientRect();
   cut.W=Math.max(1,r.width);cut.H=Math.max(1,r.height);cut.cv.width=Math.round(cut.W*d);cut.cv.height=Math.round(cut.H*d);cut.d=d;
@@ -3456,57 +3694,106 @@ function cutDrawNow(){
   }
 }
 const cutDraw=()=>{if(!cut.raf)cut.raf=requestAnimationFrame(cutDrawNow);};
-/* final alpha = manual override (1 erase, 2 restore) on top of the automatic result */
-function cutWrite(x0,y0,x1,y1){
-  const {w,out,autoA,ov,src}=cut,d=out.data,sd=src.data;
-  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
-    const i=y*w+x,m=ov[i],S=cut.softRGB;
-    if(m===2){d[i*4]=sd[i*4];d[i*4+1]=sd[i*4+1];d[i*4+2]=sd[i*4+2];d[i*4+3]=sd[i*4+3];}
-    else if(m===1&&S){const j=i*3;d[i*4]=autoA.sr[j];d[i*4+1]=autoA.sr[j+1];d[i*4+2]=autoA.sr[j+2];d[i*4+3]=autoA.sa[i]*sd[i*4+3]/255;}
-    else if(m===1){d[i*4]=sd[i*4];d[i*4+1]=sd[i*4+1];d[i*4+2]=sd[i*4+2];d[i*4+3]=0;}
-    else{const j=i*3;d[i*4]=S?S[j]:sd[i*4];d[i*4+1]=S?S[j+1]:sd[i*4+1];d[i*4+2]=S?S[j+2]:sd[i*4+2];d[i*4+3]=autoA[i];}
-  }
+/* each frame keeps its own source, automatic result, brush layer and output canvas */
+function cutMakeFrame(d,ms){
+  const res=document.createElement('canvas');res.width=d.width;res.height=d.height;
+  return {src:d,ms,autoA:null,out:new ImageData(new Uint8ClampedArray(d.data),d.width,d.height),res,rctx:res.getContext('2d'),ov:new Uint8Array(d.width*d.height)};
+}
+function cutWriteF(F,x0,y0,x1,y1){cutCompose(F.src.data,F.autoA,F.ov,$('#cutHard').checked,F.out.data,cut.w,x0,y0,x1,y1);}
+function cutWrite(x0,y0,x1,y1){cutWriteF(cut.frames[cut.fi],x0,y0,x1,y1);}
+function cutEnsure(F){
+  if(F.autoA)return;
+  F.autoA=cutAlpha(F.src.data,cut.w,cut.h,cutOpts());
+  cutWriteF(F,0,0,cut.w-1,cut.h-1);F.rctx.putImageData(F.out,0,0);
+}
+function cutUse(f){
+  const F=cut.frames[f];cut.fi=f;cutEnsure(F);
+  cut.src=F.src;cut.ov=F.ov;cut.out=F.out;cut.res=F.res;cut.rctx=F.rctx;cut.autoA=F.autoA;cut.softRGB=F.autoA.rgb||null;
+  if(cut.frames.length>1){$('#cutFs').value=f;$('#cutFl').textContent=(f+1)+' / '+cut.frames.length;}
 }
 function cutRecompute(){
-  if(!cut.src)return;
-  const o=cutOpts();
-  cut.autoA=cutAlpha(cut.src.data,cut.w,cut.h,o);cut.softRGB=cut.autoA.rgb||null;
-  cutWrite(0,0,cut.w-1,cut.h-1);
-  cut.rctx.putImageData(cut.out,0,0);cutDraw();
+  if(!cut.frames.length)return;
+  cut.frames.forEach(F=>F.autoA=null);
+  cutUse(cut.fi);cutDraw();
 }
 let cutTimer=0;
 function cutSoon(){cutLabels();clearTimeout(cutTimer);cutTimer=setTimeout(cutRecompute,40);}
-async function cutLoad(file){
-  const bmp=await createImageBitmap(file);
-  if(bmp.width*bmp.height>24e6){if(bmp.close)bmp.close();throw new Error('圖片太大（超過 2400 萬像素），無法在這裡去背。');}
-  const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bmp,0,0);
-  const id=x.getImageData(0,0,c.width,c.height);if(bmp.close)bmp.close();return id;
+/* read every frame (GIF / APNG / animated WebP) where the browser can; otherwise just the picture */
+const CUT_MT={png:'image/png',apng:'image/png',gif:'image/gif',webp:'image/webp',avif:'image/avif'};
+async function cutLoadFrames(file){
+  const ext=(file.name.split('.').pop()||'').toLowerCase(),type=file.type||CUT_MT[ext]||'';
+  const toData=(src,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0);return x.getImageData(0,0,w,h);};
+  const fr=[];let note='';
+  if(window.ImageDecoder&&/gif|png|webp|avif/.test(type)){
+    try{
+      const dc=new ImageDecoder({data:await file.arrayBuffer(),type});await dc.tracks.ready;
+      const tr=dc.tracks.selectedTrack,n=tr?tr.frameCount:1;
+      if(n>1){
+        await dc.completed;const n2=dc.tracks.selectedTrack.frameCount;
+        for(let i=0;i<n2;i++){
+          const {image}=await dc.decode({frameIndex:i}),w=image.displayWidth,h=image.displayHeight;
+          if(i===0&&w*h>24e6){image.close();throw new Error('big');}
+          if(w*h*n2>2.4e8){image.close();dc.close();throw new Error('動圖太大（'+w+'×'+h+'，'+n2+' 格），無法在這裡去背。');}
+          fr.push({d:toData(image,w,h),ms:Math.max(20,(image.duration||100000)/1000)});image.close();
+        }
+      }
+      dc.close();
+    }catch(e){if(e&&e.message&&e.message.startsWith('動圖太大'))throw e;fr.length=0;}
+  }else if(/gif|webp/.test(type))note='（這個瀏覽器讀不了動圖的每一格，只讀入第一格；要編輯動圖請改用新版 Chrome、Edge 或 Safari）';
+  if(!fr.length){
+    const bmp=await createImageBitmap(file);
+    if(bmp.width*bmp.height>24e6){if(bmp.close)bmp.close();throw new Error('圖片太大（超過 2400 萬像素），無法在這裡去背。');}
+    fr.push({d:toData(bmp,bmp.width,bmp.height),ms:100});if(bmp.close)bmp.close();
+  }
+  if(fr.some(f=>f.d.width!==fr[0].d.width||f.d.height!==fr[0].d.height))throw new Error('這張動圖每一格的大小不同，無法去背。');
+  return {frames:fr,note};
 }
+function cutStopPlay(){clearTimeout(cut.tm);cut.tm=0;}
+function cutTick(){
+  cutStopPlay();if(cut.modal.hidden||cut.frames.length<2)return;
+  if(cut.play&&!cut.stroke){cutUse((cut.fi+1)%cut.frames.length);cutDraw();}
+  cut.tm=setTimeout(cutTick,cut.frames[cut.fi].ms);
+}
+function cutSetPlay(p){cut.play=p;const b=$('#cutPlay');b.textContent=p?'暫停':'播放';b.setAttribute('aria-pressed',p?'false':'true');}
+function cutAdvSnap(){const a={cutEr:cutVal('cutEr'),cutEg:cutVal('cutEg')};CUT_ADV.forEach(([id])=>a[id]=cutVal(id));return a;}
 async function openCut(idx){
+  try{await openCut0(idx);}
+  catch(e){cutStopPlay();cut.modal.hidden=true;cut.frames=[];msg('去背視窗打開失敗：'+((e&&(e.message||e.name))||String(e))+'。請把這段訊息告訴開發者。',true);}
+}
+async function openCut0(idx){
   const g=cur(),it=g.items[idx];
   if(!it||!it.file){msg('這個位置還沒有圖片。',true);return;}
+  cutStopPlay();
   cut.modal.hidden=false;cut.msg.textContent='讀取中…';cut.it=it;cut.idx=idx;
-  try{
-    cut.src=await cutLoad(it.origFile||it.file);
-  }catch(e){cut.modal.hidden=true;msg(e.message||'讀不到這張圖片。',true);return;}
-  cut.w=cut.src.width;cut.h=cut.src.height;
-  cut.res=document.createElement('canvas');cut.res.width=cut.w;cut.res.height=cut.h;cut.rctx=cut.res.getContext('2d');
-  cut.out=new ImageData(new Uint8ClampedArray(cut.src.data),cut.w,cut.h);
-  cut.ov=new Uint8Array(cut.w*cut.h);cut.undo=[];cut.redo=[];
-  const st=it.cutState;
+  let ld;
+  try{ld=await cutLoadFrames(it.origFile||it.file);}
+  catch(e){cut.modal.hidden=true;msg((e&&e.message)?'讀不到這張圖片：'+e.message:'讀不到這張圖片。',true);return;}
+  const fr=ld.frames;
+  cut.w=fr[0].d.width;cut.h=fr[0].d.height;
+  cut.frames=fr.map(f=>cutMakeFrame(f.d,f.ms));cut.fi=0;cut.undo=[];cut.redo=[];cut.seeds=[];
+  const st=it.cutState,nf=cut.frames.length;
   if(st){
-    $('#cutTol').value=st.tol;$('#cutEr').value=st.er;$('#cutFe').value=st.fe;$('#cutContig').checked=st.contig;$('#cutSoft').checked=!!st.soft;
-    cut.bg=st.bg.slice();cut.bgAuto=st.bgAuto;
-    if(st.pack&&st.w===cut.w&&st.h===cut.h)cut.ov=cutUnpack(st.pack,cut.w*cut.h);
-  }else{$('#cutSoft').checked=true;$('#cutContig').checked=false;if(cut.bgAuto)cut.bg=cutGuessBg(cut.src.data,cut.w,cut.h);}
+    $('#cutTol').value=st.tol;$('#cutContig').checked=st.contig;$('#cutSoft').checked=!!st.soft;
+    if(st.adv)['cutEr','cutEg',...CUT_ADV.map(x=>x[0])].forEach(id=>{if(id in st.adv)cutSet(id,st.adv[id]);});else{$('#cutEr').value=st.er;$('#cutFe').value=st.fe;}
+    cut.keys=(st.keys||[st.bg]).map(k=>k.slice());cut.bgAuto=st.bgAuto;
+    if(st.w===cut.w&&st.h===cut.h){
+      if(st.packs&&st.packs.length===nf)st.packs.forEach((p,i)=>{if(p)cut.frames[i].ov=cutUnpack(p,cut.w*cut.h);});
+      else if(st.pack&&nf===1)cut.frames[0].ov=cutUnpack(st.pack,cut.w*cut.h);
+      if(st.seeds)cut.seeds=st.seeds.map(s=>s.slice());
+    }
+  }else{$('#cutSoft').checked=true;$('#cutContig').checked=false;if(cut.bgAuto)cut.keys=[cutGuessBg(fr[0].d.data,cut.w,cut.h)];}
+  const anim=nf>1;
+  $('#cutFrames').hidden=!anim;
+  if(anim){$('#cutFs').max=nf-1;$('#cutAFmt').value=(it.cutState&&it.cutState.afmt)||(/\.gif$/i.test(it.origFile?it.origFile.name:it.file.name)?'gif':'apng');cutSetPlay(true);}
   cut.z=1;cutSize();cutClamp();cutLabels();
   $('#cutPos').textContent='去背 — 第 '+(idx+1)+' / '+g.items.length+' 張';
   $('#cutNext').hidden=idx>=g.items.length-1;
   $('#cutRestoreOrig').hidden=!it.origFile;
-  cut.msg.textContent=st?'已載入上次的設定與筆刷修改，可以接著修。':'先用「容許誤差」把背景去乾淨；背景是別種顏色時用「吸取背景色」點一下背景。細節再用擦掉／補回修。';
+  cut.msg.textContent=(anim?'動圖：共 '+nf+' 格，設定會套用到每一格。':'')+(st?'已載入上次的設定與筆刷修改，可以接著修。':'先用「容許誤差」把背景去乾淨；背景是別種顏色時用「吸取背景色」點一下背景。細節再用擦掉／補回修。')+ld.note;
   cutRecompute();
+  if(anim)cut.tm=setTimeout(cutTick,cut.frames[0].ms);
 }
-function cutClose(){cut.modal.hidden=true;cut.src=cut.out=cut.res=cut.autoA=cut.ov=null;cut.undo=[];cut.redo=[];}
+function cutClose(){cutStopPlay();cut.modal.hidden=true;cut.frames=[];cut.src=cut.out=cut.res=cut.autoA=cut.ov=null;cut.undo=[];cut.redo=[];}
 /* remember brush edits + settings per picture (run-length packed; lives as long as the page is open) */
 function cutPack(ov){
   if(!ov||!ov.some(v=>v))return null;
@@ -3515,19 +3802,39 @@ function cutPack(ov){
   r.push(v,c);return Int32Array.from(r);
 }
 function cutUnpack(pk,n){const o=new Uint8Array(n);let i=0;for(let k=0;k<pk.length;k+=2){const v=pk[k],c=pk[k+1];if(v)o.fill(v,i,i+c);i+=c;}return o;}
-function cutSnap(ov,w,h,opts,bgAuto){return {pack:cutPack(ov),w,h,tol:opts.tol,soft:!!opts.soft,er:opts.erode,fe:opts.feather,contig:opts.contig,bg:opts.bg.slice(),bgAuto};}
-function cutPushUndo(){cut.undo.push(cut.ov.slice());if(cut.undo.length>10)cut.undo.shift();cut.redo=[];}
-function cutRestoreOv(a){cut.ov=a;cutWrite(0,0,cut.w-1,cut.h-1);cut.rctx.putImageData(cut.out,0,0);cutDraw();}
-$('#cutUndo').addEventListener('click',()=>{if(!cut.undo.length)return;cut.redo.push(cut.ov.slice());cutRestoreOv(cut.undo.pop());});
-$('#cutRedo').addEventListener('click',()=>{if(!cut.redo.length)return;cut.undo.push(cut.ov.slice());cutRestoreOv(cut.redo.pop());});
-['cutTol','cutEr','cutFe','cutBr'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='cutBr'){cutLabels();cutDraw();}else cutSoon();}));
-$('#cutContig').addEventListener('change',cutSoon);
-$('#cutSoft').addEventListener('change',cutSoon);
-$('#cutAuto').addEventListener('click',()=>{cut.bgAuto=true;cut.bg=cutGuessBg(cut.src.data,cut.w,cut.h);cutSoon();});
+function cutSnap(ovs,w,h,opts,bgAuto,seeds,afmt){
+  const packs=ovs?ovs.map(cutPack):null;
+  return {packs:packs&&packs.some(Boolean)?packs:null,w,h,tol:opts.tol,soft:!!opts.soft,contig:opts.contig,keys:opts.keys.map(k=>k.slice()),bgAuto,adv:cutAdvSnap(),seeds:seeds?seeds.map(s=>s.slice()):[],afmt};
+}
+/* undo keeps a copy of every frame's brush layer; long animations keep fewer steps */
+function cutUndoCap(){return Math.max(2,Math.min(10,Math.floor(2e8/Math.max(1,cut.w*cut.h*cut.frames.length))));}
+const cutOvAll=()=>cut.frames.map(F=>F.ov.slice());
+function cutPushUndo(){cut.undo.push(cutOvAll());while(cut.undo.length>cutUndoCap())cut.undo.shift();cut.redo=[];}
+function cutRestoreOv(a){
+  cut.frames.forEach((F,i)=>{F.ov=a[i];if(F.autoA){cutWriteF(F,0,0,cut.w-1,cut.h-1);F.rctx.putImageData(F.out,0,0);}});
+  cut.ov=cut.frames[cut.fi].ov;cutDraw();
+}
+$('#cutUndo').addEventListener('click',()=>{if(!cut.undo.length)return;cut.redo.push(cutOvAll());cutRestoreOv(cut.undo.pop());});
+$('#cutRedo').addEventListener('click',()=>{if(!cut.redo.length)return;cut.undo.push(cutOvAll());cutRestoreOv(cut.redo.pop());});
+['cutTol','cutEr','cutFe','cutHw','cutSm','cutAt','cutGt','cutNs','cutEg','cutSp','cutPg'].forEach(id=>$('#'+id).addEventListener('input',cutSoon));
+$('#cutBr').addEventListener('input',()=>{cutLabels();cutDraw();});
+['cutContig','cutSoft','cutProt','cutHard','cutMode'].forEach(id=>$('#'+id).addEventListener('change',cutSoon));
+$('#cutMulti').addEventListener('change',cutLabels);
+$('#cutAuto').addEventListener('click',()=>{if(!cut.src)return;cut.bgAuto=true;cut.keys=[cutGuessBg(cut.src.data,cut.w,cut.h)];cutSoon();});
+$('#cutSmart').addEventListener('click',()=>{
+  if(!cut.src)return;const r=CX.borderPal(cut.src.data,cut.w,cut.h);
+  cut.keys=r.keys;cut.bgAuto=false;$('#cutTol').value=r.tol;$('#cutContig').checked=true;$('#cutMulti').checked=true;cutSoon();
+  cut.msg.textContent='已從四周取樣 '+r.keys.length+' 種背景色，並勾選「只去外圍相連的背景」。還有殘留的顏色，可以用「吸取背景色」再點。';
+});
+$('#cutClrSeed').addEventListener('click',()=>{cut.seeds=[];cutSoon();});
+$('#cutAdvReset').addEventListener('click',()=>{CUT_ADV.forEach(([id,d])=>cutSet(id,d));cut.seeds=[];cutSoon();});
 document.querySelectorAll('input[name="cutTool"]').forEach(r=>r.addEventListener('change',()=>{
   cut.tool=document.querySelector('input[name="cutTool"]:checked').value;
   cut.stage.className='cutstage t-'+cut.tool;cutDraw();
 }));
+/* frame bar (animations only) */
+$('#cutPlay').addEventListener('click',()=>cutSetPlay(!cut.play));
+$('#cutFs').addEventListener('input',e=>{cutSetPlay(false);cutUse(+e.target.value);cutDraw();});
 function cutZoomAt(f,cx,cy){
   const z=Math.max(1,Math.min(40,cut.z*f));if(z===cut.z)return;
   const k=z/cut.z;cut.ox=cx-(cx-cut.ox)*k;cut.oy=cy-(cy-cut.oy)*k;cut.z=z;cutClamp();cutDraw();
@@ -3536,10 +3843,16 @@ cut.stage.addEventListener('dblclick',()=>{if(cut.tool==='pan'){cut.z=1;cutClamp
 const cutPt=e=>{const r=cut.stage.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};};
 const cutImg=p=>{const s=cutFitScale()*cut.z;return {x:(p.x-cut.ox)/s,y:(p.y-cut.oy)/s,s};};
 cut.stage.addEventListener('wheel',e=>{e.preventDefault();const p=cutPt(e);cutZoomAt(Math.exp(-e.deltaY*(e.deltaMode===1?0.05:0.0015)),p.x,p.y);},{passive:false});
+/* brush: the current frame, or every frame when 「筆刷套用全部影格」 is on */
+const cutBrushFrames=()=>cut.frames.length>1&&$('#cutAllF').checked?cut.frames:[cut.frames[cut.fi]];
 function cutStamp(x,y,r,val){
-  const {w,h,ov}=cut,x0=Math.max(0,Math.floor(x-r)),x1=Math.min(w-1,Math.ceil(x+r)),y0=Math.max(0,Math.floor(y-r)),y1=Math.min(h-1,Math.ceil(y+r)),r2=r*r;
-  for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){const dx=xx-x,dy=yy-y;if(dx*dx+dy*dy<=r2)ov[yy*w+xx]=val;}
-  if(x1>=x0&&y1>=y0){cutWrite(x0,y0,x1,y1);cut.rctx.putImageData(cut.out,0,0,x0,y0,x1-x0+1,y1-y0+1);}
+  const {w,h}=cut,x0=Math.max(0,Math.floor(x-r)),x1=Math.min(w-1,Math.ceil(x+r)),y0=Math.max(0,Math.floor(y-r)),y1=Math.min(h-1,Math.ceil(y+r)),r2=r*r;
+  if(x1<x0||y1<y0)return;
+  for(const F of cutBrushFrames()){
+    const ov=F.ov;
+    for(let yy=y0;yy<=y1;yy++)for(let xx=x0;xx<=x1;xx++){const dx=xx-x,dy=yy-y;if(dx*dx+dy*dy<=r2)ov[yy*w+xx]=val;}
+    if(F.autoA){cutWriteF(F,x0,y0,x1,y1);F.rctx.putImageData(F.out,0,0,x0,y0,x1-x0+1,y1-y0+1);}
+  }
 }
 function cutStrokeTo(p){
   const m=cutImg(p),r=Math.max(1,+$('#cutBr').value/2/m.s),val=cut.tool==='erase'?1:2,L=cut.stroke.last;
@@ -3553,8 +3866,11 @@ cut.stage.addEventListener('pointerdown',e=>{
   if(cut.tool==='pan'||e.button===1){cut.pan={x:e.clientX,y:e.clientY,ox:cut.ox,oy:cut.oy};cut.stage.classList.add('drag');}   /* middle button moves the picture with any tool */
   else if(cut.tool==='pick'){
     const m=cutImg(p),x=Math.floor(m.x),y=Math.floor(m.y);
-    if(x>=0&&y>=0&&x<cut.w&&y<cut.h){const k=(y*cut.w+x)*4,d=cut.src.data;if(d[k+3]>=8){cut.bg=[d[k],d[k+1],d[k+2]];cut.bgAuto=false;cutSoon();}}
+    if(x>=0&&y>=0&&x<cut.w&&y<cut.h){const k=(y*cut.w+x)*4,d=cut.src.data;
+      if($('#cutMode').value==='flat'){cut.seeds.push([x,y]);cutSoon();}
+      else if(d[k+3]>=8){const c=[d[k],d[k+1],d[k+2]];cut.keys=$('#cutMulti').checked?[...cut.keys,c].slice(-40):[c];cut.bgAuto=false;cutSoon();}}
   }else{
+    if(cut.frames.length>1&&cut.play)cutSetPlay(false);   /* stop on the frame you are painting */
     cutPushUndo();const m=cutImg(p);cut.stroke={last:{x:m.x,y:m.y}};
     cutStamp(m.x,m.y,Math.max(1,+$('#cutBr').value/2/m.s),cut.tool==='erase'?1:2);cutDraw();
   }
@@ -3576,21 +3892,36 @@ window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.stopPropagation();cutClose();}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'#cutRedo':'#cutUndo').click();}
 },true);
-/* replace the picture of an item with the cut-out PNG (the original is kept so it can be restored) */
+/* replace the picture of an item with the cut-out file (the original is kept so it can be restored) */
 /* the grid caches a thumbnail per item: drop it so the new picture is shown */
 function cutDropThumb(it){if(it.thumb){const t=it.thumb;setTimeout(()=>URL.revokeObjectURL(t),1500);}it.thumb=null;it.thumbFail=false;it.thumbPending=false;}
 function cutReplace(it,blob){
-  const base=(it.orig||'image').replace(/\.[^.]+$/,'')+'.png',f=new File([blob],base,{type:'image/png'});
+  const ext=blob.type==='image/gif'?'gif':'png';
+  const base=(it.orig||'image').replace(/\.[^.]+$/,'')+'.'+ext,f=new File([blob],base,{type:blob.type||'image/png'});
   if(!it.origFile)it.origFile=it.file;
-  const old=it.url;it.file=f;it.url=URL.createObjectURL(f);it.ext='png';it.orig=base;
+  const old=it.url;it.file=f;it.url=URL.createObjectURL(f);it.ext=ext;it.orig=base;
   cutDropThumb(it);
   return old;
 }
 const cutBlob=c=>new Promise(r=>c.toBlob(r,'image/png'));
+/* encode the finished frames: one PNG, or an animation (APNG keeps soft edges; GIF only has on/off transparency) */
+async function cutEncode(canvases,ms,fmt){
+  if(canvases.length<2)return cutBlob(canvases[0]);
+  return fmt==='gif'?AENC.gif(canvases,ms):AENC.apng(canvases,ms);
+}
 async function cutApply(next){
-  if(!cut.src)return;
-  const blob=await cutBlob(cut.res);if(!blob){cut.msg.textContent='輸出失敗，請再試一次。';return;}
-  const old=cutReplace(cut.it,blob);cut.it.cutState=cutSnap(cut.ov,cut.w,cut.h,cutOpts(),cut.bgAuto);renderGrid();updateNames();if(old)setTimeout(()=>URL.revokeObjectURL(old),500);
+  if(!cut.frames.length)return;
+  cutStopPlay();
+  const nf=cut.frames.length;
+  if(nf>1)cut.msg.textContent='輸出動圖中…';
+  await new Promise(r=>setTimeout(r,0));
+  cut.frames.forEach(cutEnsure);
+  let blob=null;
+  try{blob=await cutEncode(cut.frames.map(F=>F.res),cut.frames.map(F=>F.ms),$('#cutAFmt').value);}catch(_){}
+  if(!blob){cut.msg.textContent='輸出失敗，請再試一次。';if(nf>1)cutTick();return;}
+  const old=cutReplace(cut.it,blob);
+  cut.it.cutState=cutSnap(cut.frames.map(F=>F.ov),cut.w,cut.h,cutOpts(),cut.bgAuto,cut.seeds,nf>1?$('#cutAFmt').value:undefined);
+  renderGrid();updateNames();if(old)setTimeout(()=>URL.revokeObjectURL(old),500);
   const idx=cut.idx;
   if(next&&idx<cur().items.length-1){let n=idx+1;while(n<cur().items.length&&!cur().items[n].file)n++;if(n<cur().items.length){await openCut(n);return;}}
   cutClose();msg('已去背第 '+(idx+1)+' 張。');
@@ -3606,34 +3937,27 @@ $('#cutRestoreOrig').addEventListener('click',()=>{
 $('#cutAll').addEventListener('click',e=>{
   const g=cur(),list=g.items.filter(i=>i.file);if(!list.length)return;
   armed(e.currentTarget,'再按一次：用目前的設定處理 '+list.length+' 張',async()=>{
+    cutStopPlay();
     const o=cutOpts(),btn=$('#cutAll');btn.disabled=true;let done=0,fail=0,skipOv=0;
-    const useOv=$('#cutAllOv').checked&&cut.ov&&cut.ov.some(v=>v),ov=cut.ov,ow=cut.w,oh=cut.h,curIt=cut.it;
+    const ovs=cut.frames.map(F=>F.ov),hasOv=ovs.some(a=>a.some(v=>v)),useOv=$('#cutAllOv').checked&&hasOv,ow=cut.w,oh=cut.h,curIt=cut.it,afmt=$('#cutAFmt').value,hard=o.hard;
     for(const it of list){
       cut.msg.textContent='處理中… '+(done+1)+' / '+list.length;
       await new Promise(r=>setTimeout(r,0));
       try{
-        const id=await cutLoad(it.origFile||it.file),oo=Object.assign({},o);
-        if(cut.bgAuto)oo.bg=cutGuessBg(id.data,id.width,id.height);
-        const d=id.data,A=cutAlpha(d,id.width,id.height,oo),sr=A.rgb||null;
-        let ovMask=null;
-        if(it===curIt&&ov)ovMask=ov;
-        else if(useOv){if(id.width===ow&&id.height===oh)ovMask=ov;else skipOv++;}
-        for(let i=0;i<A.length;i++){
-          const v=ovMask?ovMask[i]:0,k=i*4;
-          if(v===2)continue;                      /* restored: keep the original pixel */
-          if(v===1){
-            if(sr){const j=i*3,pa=d[k+3];d[k]=A.sr[j];d[k+1]=A.sr[j+1];d[k+2]=A.sr[j+2];d[k+3]=A.sa[i]*pa/255;}
-            else d[k+3]=0;
-            continue;
-          }
-          if(sr){d[k]=sr[i*3];d[k+1]=sr[i*3+1];d[k+2]=sr[i*3+2];}
-          d[k+3]=A[i];
-        }
-        const c=document.createElement('canvas');c.width=id.width;c.height=id.height;c.getContext('2d').putImageData(id,0,0);
-        const b=await cutBlob(c);if(!b)throw 0;
+        const ld=await cutLoadFrames(it.origFile||it.file),fr=ld.frames,w=fr[0].d.width,h=fr[0].d.height,oo=Object.assign({},o);
+        if(cut.bgAuto)oo.keys=[cutGuessBg(fr[0].d.data,w,h)];
+        const same=w===ow&&h===oh;if(!same)oo.seeds=[];
+        const mine=it===curIt,withOv=mine||(useOv&&same);
+        if(useOv&&!same&&!mine)skipOv++;
+        const cs=[];
+        fr.forEach((f,i)=>{
+          const A=cutAlpha(f.d.data,w,h,oo),ov=withOv?ovs[Math.min(i,ovs.length-1)]:null;
+          cutCompose(f.d.data,A,ov,hard,f.d.data,w,0,0,w-1,h-1);
+          const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').putImageData(f.d,0,0);cs.push(c);
+        });
+        const b=await cutEncode(cs,fr.map(f=>f.ms),afmt);if(!b)throw 0;
         const old=cutReplace(it,b);if(old)setTimeout(()=>URL.revokeObjectURL(old),1500);
-        const usedOv=(it===curIt&&ov)||(useOv&&id.width===ow&&id.height===oh);
-        it.cutState=cutSnap(usedOv?ov:null,id.width,id.height,oo,cut.bgAuto);
+        it.cutState=cutSnap(withOv?fr.map((_,i)=>ovs[Math.min(i,ovs.length-1)]):null,w,h,oo,cut.bgAuto,oo.seeds,fr.length>1?afmt:undefined);
       }catch(_){fail++;}
       done++;
     }
@@ -3717,12 +4041,20 @@ var PJ_MAP={"合成差分": "Differential Synthesis via Layer Superposition", "�
 var PJ_PH={"例如：艾莉": "e.g., Alice", "例如：帽子": "e.g., hat", "例如 256": "e.g., 256", "自訂文字": "literal", "幫目前的格式取個名字": "format designator", "圖層組名稱，例如：表情": "group designator", "（無）": "ε", "組合名稱，例如：微笑（留空會用圖層名稱）": "combination designator (default: layer designator)"};
 var PJ_FAQ=["On the computational tractability of large-scale raster corpora in single-threaded browsers", "Disentangling variant and differential: an ontological taxonomy", "Brush-coupled matting: a counterexample to idempotence", "Degenerate hierarchies in PSD ingestion: causes and remedies", "Loss of masks, blend modes, and text under lossy PSD flattening"];
 var PJ_RE=[[/^（(\d+) 張）$/,'(n = $1)'],[/^已加入 (\d+) 張.*$/,'Ingested n = $1.'],[/^還沒有.*$/,'No saved formats.'],[/^目前：(.*)・共 (\d+) 個$/,'current: $1; |𝒢| = $2'],[/^(\d+) 張$/,'N = $1'],[/^：(.*)$/,function(m,a){return ' ∈ {'+a.replace(/、/g,', ')+'}';}],[/^(\d+) 個版本$/,'$1 variants'],[/^原尺寸 (\d+)×(\d+) px。.*$/,'Native resolution $1×$2 px; the preview reflects the current selection and is expanded per role upon export.'],[/^會輸出 (\d+) 個版本 × 每版 (\d+) 張 = 共 (\d+) 張。\\s*版本：(.*?)。?$/,function(m,a,b,c,d){return 'Output: '+a+' variants × '+b+' per variant = '+c+' images in total (variants: '+d.replace(/、/g,', ')+').';}],[/^已載入範例.*$/,'Exemplar loaded.']];
+/* cut-out window wording for the two PRO MAX styles (底色 keeps its existing entry) */
+(function(pm,pj){for(var k in pm)if(!PM_MAP.hasOwnProperty(k))PM_MAP[k]=pm[k];for(var k2 in pj)if(!PJ_MAP.hasOwnProperty(k2))PJ_MAP[k2]=pj[k2];})({"取消": "cancel", "套用": "apply", "套用並下一張": "applyAndNext", "背景色": "bg", "自動取樣": "bg.guess", "智慧取樣": "bg.sampleEdges", "吸取背景色": "eyedropper", "還原成原圖": "revert", "連筆刷一併套用": "withBrush", "套用到本版全部圖片": "items.applyAll", "暫停": "pause", "播放": "play", "筆刷套用全部影格": "brushAllFrames", "輸出": "encoder", "APNG（保留半透明，推薦）": "APNG /* α 8-bit */", "GIF（透明只有有或無）": "GIF /* α 1-bit */", "去背示範影片": "demo.mp4", "移動": "pan", "擦掉": "erase", "補回": "restore", "容許誤差": "tolerance", "筆刷大小": "brush.size", "邊緣收縮": "erode", "邊緣強化（去白邊）": "defringe", "半透明去色": "unmix", "只去外圍相連的背景（從圖片邊緣往內去，被線條圍住的地方不動；線條有缺口會漏進去）": "floodFromEdges", "進階設定": "advanced", "羽化": "feather", "清除雜點": "despeckle", "雜訊平滑（顆粒背景）": "denoise", "主體補縫": "protect.gap", "判斷方式": "mode", "顏色距離（一般）": "RGB_DIST", "色相（綠幕／藍幕）": "HUE", "漸層背景（點背景擴張）": "FLOOD_GRADIENT", "色相寬度": "hue.width", "最低飽和度": "sat.min", "黑白灰容許誤差": "achroma.tol", "平坦度門檻": "flat.threshold", "用「吸取背景色」在背景上點一下（漸層背景可以多點幾處），會沿著沒有線條、顏色平緩變化的地方擴張，碰到線條就停。擴張到主體裡時調小門檻。": "// eyedropper(bg) ⇒ seeds.push(p); grow ∀ |∇I| < threshold; halt at edges", "清除點過的位置": "seeds.clear", "吸色時累加多色（點色塊可移除）": "bg.multi", "保護主體（會補起線條的小缺口，人物內部一律保留）": "protectSubject", "硬邊（不留半透明，適合像素圖或 GIF）": "hardEdge", "進階設定還原預設": "advanced.reset", "讀取中…": "await decode()…", "輸出動圖中…": "await encode()…", "輸出失敗，請再試一次。": "EENCODE: retry()"},{"取消": "Withdraw", "套用": "Accept", "套用並下一張": "Accept and proceed", "背景色": "Background κ", "自動取樣": "Corner sampling", "智慧取樣": "Peripheral clustering", "吸取背景色": "Manual sampling", "還原成原圖": "Revert to raw data", "連筆刷一併套用": "Propagate manual annotations", "套用到本版全部圖片": "Apply to entire cohort", "暫停": "Pause", "播放": "Play", "筆刷套用全部影格": "Temporal propagation (∀t)", "輸出": "Encoding", "APNG（保留半透明，推薦）": "APNG (8-bit α; recommended)", "GIF（透明只有有或無）": "GIF (1-bit α)", "去背示範影片": "Supplementary Video S1", "移動": "Translate", "擦掉": "Erase", "補回": "Restore", "容許誤差": "Tolerance τ", "筆刷大小": "Brush radius r", "邊緣收縮": "Erosion ε", "邊緣強化（去白邊）": "Defringing η", "半透明去色": "Alpha unmixing", "只去外圍相連的背景（從圖片邊緣往內去，被線條圍住的地方不動；線條有缺口會漏進去）": "Boundary-connected flood fill only", "進階設定": "Supplementary Methods", "羽化": "Feathering σ", "清除雜點": "Speckle removal", "雜訊平滑（顆粒背景）": "Denoising (box filter)", "主體補縫": "Gap closing ρ", "判斷方式": "Criterion", "顏色距離（一般）": "Euclidean RGB distance", "色相（綠幕／藍幕）": "Hue angle (chroma key)", "漸層背景（點背景擴張）": "Gradient-bounded region growing", "色相寬度": "Hue width Δh", "最低飽和度": "Minimum saturation s₀", "黑白灰容許誤差": "Achromatic tolerance", "平坦度門檻": "Flatness threshold g", "用「吸取背景色」在背景上點一下（漸層背景可以多點幾處），會沿著沒有線條、顏色平緩變化的地方擴張，碰到線條就停。擴張到主體裡時調小門檻。": "Seeds placed on the background are grown across regions of low gradient magnitude and halt at contours (cf. Fig. 3).", "清除點過的位置": "Clear seeds", "吸色時累加多色（點色塊可移除）": "Accumulate κ (multi-key)", "保護主體（會補起線條的小缺口，人物內部一律保留）": "Subject protection (enclosed regions preserved)", "硬邊（不留半透明，適合像素圖或 GIF）": "Binary α (no partial transparency)", "進階設定還原預設": "Restore default parameters", "讀取中…": "Decoding…", "輸出動圖中…": "Encoding…", "輸出失敗，請再試一次。": "Encoding failed; please retry."});
+PM_RE.push([/^去背 — 第 (\d+) \/ (\d+) 張$/,'cutout(items[$1]) /* $1 of $2 */'],[/^(\d+) 像素$/,'$1 px'],[/^（已調整 (\d+) 項）$/,'// $1 modified'],
+ [/^動圖：共 (\d+) 格[\s\S]*$/,'frames.length = $1; opts ⇒ ∀ frames'],[/^已載入上次的設定[\s\S]*$/,'state.restore() ✓'],[/^先用「容許誤差」[\s\S]*$/,'// tolerance → eyedropper(bg) → erase / restore'],
+ [/^已從四周取樣 (\d+) 種背景色[\s\S]*$/,'bg = sampleEdges() // n = $1; floodFromEdges = true'],[/^處理中… (\d+) \/ (\d+)$/,'await apply($1 / $2)…']);
+PJ_RE.push([/^去背 — 第 (\d+) \/ (\d+) 張$/,'Matting — Specimen $1 of $2'],[/^(\d+) 像素$/,'$1 px'],[/^（已調整 (\d+) 項）$/,'($1 parameters modified)'],
+ [/^動圖：共 (\d+) 格[\s\S]*$/,'Animated input (n = $1 frames); parameters are applied to every frame.'],[/^已載入上次的設定[\s\S]*$/,'Previous parameters restored.'],[/^先用「容許誤差」[\s\S]*$/,'Procedure: adjust τ, sample κ, then refine manually.'],
+ [/^已從四周取樣 (\d+) 種背景色[\s\S]*$/,'κ estimated from the periphery (k = $1); boundary-connected fill enabled.'],[/^處理中… (\d+) \/ (\d+)$/,'Processing $1 / $2…']);
 var pmStyle='';
 function pmCur(){return look==='jpromax'?{m:PJ_MAP,re:PJ_RE,ph:PJ_PH,faq:function(i){return PJ_FAQ[i]||('Ref. '+(i+1));}}:{m:PM_MAP,re:PM_RE,ph:PM_PH,faq:function(i){return 'faq_'+(i+1);}};}
 function pmTr(t,D){if(D.m.hasOwnProperty(t))return D.m[t];for(var i=0;i<D.re.length;i++){if(D.re[i][0].test(t))return t.replace(D.re[i][0],D.re[i][1]);}return null;}
 function pmRun(){
   pmT=0;if(!pmOn)return;var root=document.getElementById('viewComp');if(!root)return;var D=pmCur();
-  var list=[],n,rts=[root,document.getElementById('viewNamer'),document.querySelector('.sub'),document.querySelector('.faq')];rts.forEach(function(rt){if(!rt)return;var w=document.createTreeWalker(rt,NodeFilter.SHOW_TEXT);while(n=w.nextNode())list.push(n);});
+  var list=[],n,rts=[root,document.getElementById('viewNamer'),document.querySelector('.sub'),document.querySelector('.faq'),document.getElementById('cutModal')];rts.forEach(function(rt){if(!rt)return;var w=document.createTreeWalker(rt,NodeFilter.SHOW_TEXT);while(n=w.nextNode())list.push(n);});
   list.forEach(function(n){var v=n.nodeValue,t=v.trim();if(!t)return;var rec=n.__pm;if(rec&&rec.out===v)return;
     var o=pmTr(t,D),sm=n.parentNode&&n.parentNode.closest?n.parentNode.closest('.faq summary'):null;if(sm){var ds=[].slice.call(sm.parentNode.parentNode.querySelectorAll('details>summary'));o=D.faq(ds.indexOf(sm));}if(o==null)return;
     var nv=v.replace(t,o);n.__pm={orig:v,out:nv};pmNodes.add(n);n.nodeValue=nv;});
@@ -3739,7 +4071,7 @@ function proMaxSync(){
   if(want===pmStyle)return;
   if(pmStyle)pmRevert();
   pmStyle=want;
-  if(want){pmOn=true;pmObs=new MutationObserver(pmSched);['viewComp','viewNamer'].forEach(function(id){var rt=document.getElementById(id);if(rt)pmObs.observe(rt,{childList:true,subtree:true,characterData:true});});pmRun();}
+  if(want){pmOn=true;pmObs=new MutationObserver(pmSched);['viewComp','viewNamer','cutModal'].forEach(function(id){var rt=document.getElementById(id);if(rt)pmObs.observe(rt,{childList:true,subtree:true,characterData:true});});pmRun();}
 }
 applyStyle();
 function fxActive(){return fxOn&&FXSTYLES.includes(look);}
