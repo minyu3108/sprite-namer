@@ -1616,17 +1616,40 @@ function cropRect(c,W,H){
 const $=s=>document.querySelector(s);
 /* decode a picture file: createImageBitmap first; some Android browsers / in-app views refuse it ("The source image could not be decoded")
    for files that an <img> shows fine, so fall back to loading through an <img> and copying it to a canvas */
+function sniffType(u){
+  if(u[0]===0x89&&u[1]===0x50&&u[2]===0x4E)return 'image/png';
+  if(u[0]===0xFF&&u[1]===0xD8)return 'image/jpeg';
+  if(u[0]===0x47&&u[1]===0x49&&u[2]===0x46)return 'image/gif';
+  if(u[0]===0x52&&u[1]===0x49&&u[8]===0x57&&u[9]===0x45)return 'image/webp';
+  if(u[0]===0x42&&u[1]===0x4D)return 'image/bmp';
+  return '';
+}
+const loadImgEl=src=>new Promise((ok,bad)=>{const im=new Image();im.onload=()=>im.naturalWidth&&im.naturalHeight?ok(im):bad(0);im.onerror=()=>bad(0);im.src=src;});
+/* several ways in, because embedded / in-app browsers refuse different ones: bitmap, bitmap with the real type, <img> from a fresh link, the link the card already shows, and a data: link */
 async function decodeBmp(blob){
-  try{return await createImageBitmap(blob);}
-  catch(e1){
-    const url=URL.createObjectURL(blob);
-    try{
-      const im=new Image();im.decoding='async';
-      await new Promise((ok,bad)=>{im.onload=ok;im.onerror=()=>bad(e1);im.src=url;});
-      const w=im.naturalWidth,h=im.naturalHeight;if(!w||!h)throw e1;
-      const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0);return c;
-    }finally{URL.revokeObjectURL(url);}
-  }
+  let e1;
+  try{return await createImageBitmap(blob);}catch(e){e1=e;}
+  let buf=null,type=blob.type||'';
+  const toCanvas0=im=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return c;};
+  const urls=[];for(const g of (typeof groups!=='undefined'?groups:[]))for(const it of g.items){if(it.file===blob&&it.url)urls.push(it.url);}
+  /* the card already shows this picture: copy the decoded copy straight from the page, no file access needed */
+  for(const im of Array.from(document.images)){if(im.complete&&im.naturalWidth&&urls.includes(im.src)){try{return toCanvas0(im);}catch(_){}}}
+  try{buf=await blob.arrayBuffer();}catch(_){}
+  if(!buf)for(const u of urls){try{buf=await (await fetch(u)).arrayBuffer();break;}catch(_){}}
+  if(!buf){for(const u of urls){try{return toCanvas0(await loadImgEl(u));}catch(_){}}throw new Error('檔案已經讀不到了（手機可能已收回這個檔案的權限），請把這張圖片移除後重新選擇');}
+  type=sniffType(new Uint8Array(buf,0,Math.min(12,buf.byteLength)))||type;
+  const fresh=new Blob([buf],{type:type||'image/png'});
+  try{return await createImageBitmap(fresh);}catch(_){}
+  const toCanvas=im=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);return c;};
+  const url=URL.createObjectURL(fresh);
+  try{return toCanvas(await loadImgEl(url));}catch(_){}finally{URL.revokeObjectURL(url);}
+  for(const g of (typeof groups!=='undefined'?groups:[]))for(const it of g.items){if(it.file===blob&&it.url){try{return toCanvas(await loadImgEl(it.url));}catch(_){}}}
+  try{
+    const du=await new Promise((ok,bad)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=bad;r.readAsDataURL(fresh);});
+    return toCanvas(await loadImgEl(du));
+  }catch(_){}
+  if(!sniffType(new Uint8Array(buf,0,Math.min(12,buf.byteLength))))throw new Error('這個瀏覽器解不開這種圖片格式（可能是 HEIC 等手機相片格式），請先轉成 PNG 或 JPG 再放進來；原始訊息：'+((e1&&e1.message)||e1));
+  throw e1;
 }
 let uid=0;const nid=()=>'x'+(++uid);
 const tk=(type,text)=>({id:nid(),type,text:text||''});
@@ -3975,10 +3998,14 @@ async function openCut0(idx){
   if(!it||!it.file){msg('這個位置還沒有圖片。',true);return;}
   cutStopPlay();
   cut.modal.hidden=false;cut.msg.textContent='讀取中…';cut.it=it;cut.idx=idx;
-  let ld;
+  let ld,fb='';
   try{ld=await cutLoadFrames(it.origFile||it.file);}
-  catch(e){cutShowErr('讀不到這張圖片',e);return;}
-  const fr=ld.frames;
+  catch(e){
+    /* the phone may have taken back access to the original file: carry on from the last applied picture, which lives in memory */
+    if(it.origFile){try{ld=await cutLoadFrames(it.file);delete it.origFile;delete it.cutState;fb='原圖已經讀不到了，改用上次套用後的圖繼續編輯（這張已無法還原成原圖）。';}catch(_){}}
+    if(!ld){cutShowErr('讀不到這張圖片',e);return;}
+  }
+  const fr=ld.frames;cutKeepOrig(it,fr);
   cut.w=fr[0].d.width;cut.h=fr[0].d.height;
   cut.frames=fr.map(f=>cutMakeFrame(f.d,f.ms));cut.fi=0;cut.undo=[];cut.redo=[];cut.seeds=[];
   const st=it.cutState,nf=cut.frames.length;
@@ -3999,7 +4026,7 @@ async function openCut0(idx){
   $('#cutPos').textContent='去背／調色 — 第 '+(idx+1)+' / '+g.items.length+' 張';
   $('#cutNext').hidden=idx>=g.items.length-1;
   $('#cutRestoreOrig').hidden=!it.origFile;
-  cut.msg.textContent=(anim?'動圖：共 '+nf+' 格，設定會套用到每一格。':'')+(st?'已載入上次的設定與筆刷修改，可以接著修。':'先用「容許誤差」把背景去乾淨；背景是別種顏色時用「吸取背景色」點一下背景。細節再用擦掉／補回修。')+ld.note;
+  cut.msg.textContent=(anim?'動圖：共 '+nf+' 格，設定會套用到每一格。':'')+(st?'已載入上次的設定與筆刷修改，可以接著修。':'先用「容許誤差」把背景去乾淨；背景是別種顏色時用「吸取背景色」點一下背景。細節再用擦掉／補回修。')+ld.note+(fb?' '+fb:'');
   cutRecompute();
   if(anim)cut.tm=setTimeout(cutTick,cut.frames[0].ms);
 }
@@ -4105,11 +4132,19 @@ window.addEventListener('keydown',e=>{
 },true);
 /* replace the picture of an item with the cut-out file (the original is kept so it can be restored) */
 /* the grid caches a thumbnail per item: drop it so the new picture is shown */
+/* keep an in-memory copy of the original while it can still be read, so the window opens again after the phone revokes file access */
+function cutKeepOrig(it,fr){
+  if(it.origFile||fr.length!==1||(it.memOrig&&it.memOrigOf===it.file))return Promise.resolve();
+  if(it.memOrigP)return it.memOrigP;
+  const d=fr[0].d,c=document.createElement('canvas'),of=it.file;c.width=d.width;c.height=d.height;c.getContext('2d').putImageData(d,0,0);
+  return it.memOrigP=new Promise(r=>c.toBlob(b=>{if(b){it.memOrig=new File([b],((of&&of.name)||'image').replace(/\.[^.]+$/,'')+'.png',{type:'image/png'});it.memOrigOf=of;}it.memOrigP=null;r();},'image/png'));
+}
 function cutDropThumb(it){if(it.thumb){const t=it.thumb;setTimeout(()=>URL.revokeObjectURL(t),1500);}it.thumb=null;it.thumbFail=false;it.thumbPending=false;}
 function cutReplace(it,blob){
   const ext=blob.type==='image/gif'?'gif':'png';
   const base=(it.orig||'image').replace(/\.[^.]+$/,'')+'.'+ext,f=new File([blob],base,{type:blob.type||'image/png'});
-  if(!it.origFile)it.origFile=it.file;
+  if(!it.origFile)it.origFile=(it.memOrig&&it.memOrigOf===it.file)?it.memOrig:it.file;
+  delete it.memOrig;delete it.memOrigOf;
   const old=it.url;it.file=f;it.url=URL.createObjectURL(f);it.ext=ext;it.orig=base;
   cutDropThumb(it);
   return old;
@@ -4130,6 +4165,7 @@ async function cutApply(next){
   let blob=null;
   try{blob=await cutEncode(cut.frames.map(F=>F.res),cut.frames.map(F=>F.ms),$('#cutAFmt').value);}catch(_){}
   if(!blob){cut.msg.textContent='輸出失敗，請再試一次。';if(nf>1)cutTick();return;}
+  if(cut.it.memOrigP)await cut.it.memOrigP;
   const old=cutReplace(cut.it,blob);
   cut.it.cutState=cutSnap(cut.frames.map(F=>F.ov),cut.w,cut.h,cutOpts(),cut.bgAuto,cut.seeds,nf>1?$('#cutAFmt').value:undefined);
   renderGrid();updateNames();if(old)setTimeout(()=>URL.revokeObjectURL(old),500);
@@ -4157,7 +4193,7 @@ $('#cutAll').addEventListener('click',e=>{
       try{
         const ld=await cutLoadFrames(it.origFile||it.file),fr=ld.frames,w=fr[0].d.width,h=fr[0].d.height,oo=Object.assign({},o);
         if(cut.bgAuto)oo.keys=[cutGuessBg(fr[0].d.data,w,h)];
-        const same=w===ow&&h===oh;if(!same)oo.seeds=[];
+        await cutKeepOrig(it,fr);const same=w===ow&&h===oh;if(!same)oo.seeds=[];
         const mine=it===curIt,withOv=mine||(useOv&&same);
         if(useOv&&!same&&!mine)skipOv++;
         const cs=[];
