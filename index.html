@@ -1096,10 +1096,30 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
 :root[data-style="sticker"] .ccfoot{border-top:2px dashed var(--edge,var(--line))}
 .cutinfo .hint.cuterr{color:var(--warn,#c0392b);font-weight:600}
 /* cut-out: while the matte is being computed the last picture stays, dimmed, with a small badge */
-#cutCv{transition:opacity .15s}#cutCv.stale{opacity:.5}
+#cutCv{transition:opacity .25s}#cutCv.stale{opacity:.82}
 .cutbusy{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:14px;background:rgba(20,20,20,.85);color:#fff;font-size:12px;pointer-events:none;z-index:3;white-space:nowrap}
 .cutbusy[hidden]{display:none}
 .cutstage{position:relative}
+/* cut-out window layout: the picture never scrolls away.
+   wide: picture on the left filling the height, settings on the right with their own scroll;
+   narrow: picture + tools stay pinned at the top while the settings scroll underneath */
+.mbox.cutbox>.cutmain{display:flex;flex-direction:column;gap:8px;min-height:0}
+.cutmain>*{flex:none}
+.cutmain>.cutstage{flex:1 1 auto}
+.cutside{display:flex;flex-direction:column;gap:8px;min-height:0}
+.cutside>*{flex:none}
+@media (min-width:980px){
+  .mbox.cutbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"head head" "acts acts" "main side";overflow:hidden;column-gap:16px}
+  .mbox.cutbox>.mhead{grid-area:head}.mbox.cutbox>.cutacts{grid-area:acts}
+  .mbox.cutbox>.cutmain{grid-area:main}
+  .mbox.cutbox>.cutside{grid-area:side;overflow:auto;padding-right:4px;overscroll-behavior:contain}
+  .cutmain>.cutstage{min-height:0}
+}
+@media (max-width:979.98px){
+  .mbox.cutbox>.cutmain{position:sticky;top:-14px;z-index:4;background:var(--panel);margin:0 -14px;padding:6px 14px 8px;border-bottom:1px solid var(--line);box-shadow:0 6px 10px -8px rgba(0,0,0,.35)}
+  .cutmain>.cutstage{height:clamp(170px,36vh,460px);min-height:0}
+  .cutmain{gap:6px!important}
+}
 </style>
 </head>
 <body>
@@ -1348,15 +1368,13 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
         <button class="btn" id="cutAll" type="button">套用到本版全部圖片</button>
       </span>
     </div>
+    <div class="cutmain">
     <div class="cutstage t-pan" id="cutStage"><canvas id="cutCv" width="1" height="1"></canvas><div class="cutbusy" id="cutBusy" hidden>計算中…</div></div>
     <div class="cutframes" id="cutFrames" hidden>
       <button class="btn" id="cutPlay" type="button">暫停</button>
       <input type="range" id="cutFs" min="0" max="0" value="0" aria-label="影格">
       <span class="hint" id="cutFl"></span>
-      <label class="check"><input type="checkbox" id="cutAllF" checked> 筆刷套用全部影格</label>
-      <label class="check">輸出 <select id="cutAFmt"><option value="apng">APNG（保留半透明，推薦）</option><option value="gif">GIF（透明只有有或無）</option></select></label>
     </div>
-    <div class="cutinfo"><span class="hint" id="cutMsg"></span><a id="vidLink" href="https://youtu.be/j1r6EGAP7hk" rel="noopener noreferrer">去背示範影片</a></div>
     <div class="cuttools" role="group" aria-label="工具">
       <div class="tg">
         <label class="tl"><input type="radio" name="cutTool" value="pan" checked><svg class="ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg> 移動</label>
@@ -1367,6 +1385,13 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
         <button class="btn" id="cutUndo" type="button" title="復原（Ctrl+Z）" aria-label="復原"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button class="btn" id="cutRedo" type="button" title="重做（Ctrl+Shift+Z）" aria-label="重做"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
         <div class="pvbgs" role="group" aria-label="預覽底色"><span>底色</span><button type="button" data-pv="" title="棋盤" aria-label="棋盤"><i style="background:repeating-conic-gradient(#999 0 25%,#fff 0 50%) 0 0/6px 6px"></i></button><button type="button" data-pv="w" title="白" aria-label="白"><i style="background:#fff"></i></button><button type="button" data-pv="k" title="黑" aria-label="黑"><i style="background:#141414"></i></button><button type="button" data-pv="g" title="灰" aria-label="灰"><i style="background:#808080"></i></button><button type="button" data-pv="e" title="綠" aria-label="綠"><i style="background:#2fd27a"></i></button></div>
       </div>
+    </div>
+    </div>
+    <div class="cutside">
+    <div class="cutinfo"><span class="hint" id="cutMsg"></span><a id="vidLink" href="https://youtu.be/j1r6EGAP7hk" rel="noopener noreferrer">去背示範影片</a></div>
+    <div class="cutframes cutanim" id="cutAnimOpts" hidden>
+      <label class="check"><input type="checkbox" id="cutAllF" checked> 筆刷套用全部影格</label>
+      <label class="check">輸出 <select id="cutAFmt"><option value="apng">APNG（保留半透明，推薦）</option><option value="gif">GIF（透明只有有或無）</option></select></label>
     </div>
     <div class="cutopts cutsliders">
       <label class="rg">容許誤差 <b></b><input type="range" id="cutTol" min="0" max="100" value="18" data-u=""></label>
@@ -1446,6 +1471,7 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
       </div>
       <div class="ccrow ccfoot"><button class="btn" id="ccReset" type="button">色彩調整全部重設</button></div>
     </details>
+    </div>
   </div>
 </div>
 
@@ -3819,7 +3845,7 @@ function init(cb){
   $c('ccGma').addEventListener('click',()=>{st.gm.push([100,'#ffffff']);$c('ccGmOn').checked=true;gmUI();changed();});
   $c('ccGmp').addEventListener('change',e=>{const v=e.target.value;if(!v)return;st.gm=GP[v].map(s=>s.slice());$c('ccGmOn').checked=true;e.target.value='';gmUI();changed();});
   $c('ccReset').addEventListener('click',()=>{load(null);changed();});
-  gmUI();build();
+  gmUI();build();rgbDraw();hueDraw();
 }
 /* settings travel with a picture (cutState) */
 function snap(){return {cp:st.cp.map(p=>p.map(q=>q.slice())),hp:st.hp.map(q=>q.slice()),gm:st.gm.map(s=>s.slice()),
@@ -3928,7 +3954,7 @@ function cutStageIn(F,o){const g=cutStageSigs(o),st=F.stg,x={};
   if(g.pr&&st.pr&&st.pr.sig===g.pr)x._PR=st.pr.v;
   return x;}
 function cutStageOut(F,o,A){const g=cutStageSigs(o);if(A.SM)F.stg.sm={sig:g.sm,v:A.SM};if(o.mode==='flat')F.stg.fb={sig:g.fb,v:A.FB};if(A.PR)F.stg.pr={sig:g.pr,v:A.PR};}
-function cwMake(){
+function cwUrl(){
   if(!CW.url){
     const src="const cutGuessBg="+String(cutGuessBg)+";\nconst CX=("+String(CXmake)+")();\n"+String(cutAlpha)+"\n"+
       "onmessage=e=>{const m=e.data;try{const A=cutAlpha(m.d,m.w,m.h,m.o),out={gen:m.gen,fi:m.fi,A},tr=[A.buffer];"+
@@ -3936,7 +3962,10 @@ function cwMake(){
       "postMessage(out,tr);}catch(err){postMessage({gen:m.gen,fi:m.fi,err:String(err&&err.message||err)});}};";
     CW.url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
   }
-  const w=new Worker(CW.url);w.job=null;
+  return CW.url;
+}
+function cwMake(){
+  const w=new Worker(cwUrl());w.job=null;
   w.onmessage=e=>cwDone(w,e.data);
   w.onerror=e=>{e.preventDefault&&e.preventDefault();cwDead(e.message||'worker error');};
   CW.ws.push(w);return w;
@@ -3957,6 +3986,47 @@ function cwDone(w,m){
   cutBusyUI();cutPump();
 }
 const cutReady=F=>!!F.autoA;
+/* ---- quick preview while a slider moves: the frame on screen, shrunk to about 500 px, in its own worker (never cancelled) ---- */
+const CPV_MAX=400;
+function cutSmall(F){
+  if(F.small)return F.small;
+  const k=Math.min(1,CPV_MAX/Math.max(cut.w,cut.h)),W=Math.max(1,Math.round(cut.w*k)),H=Math.max(1,Math.round(cut.h*k));
+  const a=document.createElement('canvas');a.width=cut.w;a.height=cut.h;a.getContext('2d').putImageData(F.src,0,0);
+  const b=document.createElement('canvas');b.width=W;b.height=H;const x=b.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(a,0,0,W,H);
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  return F.small={d:x.getImageData(0,0,W,H),w:W,h:H,k,cv};
+}
+function cutScaledOpts(o,k){
+  const p={keys:o.keys,bg:o.bg,tol:o.tol,contig:o.contig,soft:o.soft,mode:o.mode,hw:o.hw,sm:o.sm,at:o.at,gt:o.gt,prot:o.prot,pg:o.pg,
+    erode:o.erode?Math.max(1,Math.round(o.erode*k)):0,feather:o.feather?Math.max(1,Math.round(o.feather*k)):0,
+    edge:o.edge?Math.max(1,Math.round(o.edge*k)):0,ns:o.ns?Math.max(1,Math.round(o.ns*k)):0,sp:Math.round(o.sp*k*k),
+    seeds:(o.seeds||[]).map(([x,y])=>[Math.floor(x*k),Math.floor(y*k)])};
+  return p;
+}
+const CPV={w:null,busy:false,again:false};
+function cutPreview(){
+  if(CW.off||!cutDoCut()||cut.modal.hidden||!cut.frames.length)return;
+  if(cut.w*cut.h<=CPV_MAX*CPV_MAX*1.3)return;          /* small pictures: the full result is already quick */
+  if(CPV.busy){CPV.again=true;return;}
+  const F=cut.frames[cut.fi],sm=cutSmall(F);
+  try{
+    if(!CPV.w){CPV.w=new Worker(cwUrl());CPV.w.onmessage=e=>cutPvDone(e.data);CPV.w.onerror=e=>{e.preventDefault&&e.preventDefault();CPV.w=null;CPV.busy=false;};}
+    CPV.busy=true;CPV.again=false;
+    CPV.w.postMessage({gen:cut.sv,fi:cut.fi,d:sm.d.data,w:sm.w,h:sm.h,o:cutScaledOpts(cutOpts(),sm.k)});
+  }catch(_){CPV.busy=false;}
+}
+function cutPvDone(m){
+  CPV.busy=false;
+  const F=cut.frames[m.fi];
+  if(!m.err&&F&&m.fi===cut.fi&&m.gen===cut.sv&&!cutReady(F)){
+    const A=m.A;for(const k of ['rgb','sr','sa','band'])A[k]=m[k]||null;
+    const sm=F.small,W=sm.w,H=sm.h,ov=F.ov,k=sm.k;let sov=null;
+    if(ov.some(v=>v)){sov=new Uint8Array(W*H);for(let y=0;y<H;y++){const yy=Math.min(cut.h-1,Math.floor((y+.5)/k));for(let x=0;x<W;x++)sov[y*W+x]=ov[yy*cut.w+Math.min(cut.w-1,Math.floor((x+.5)/k))];}}
+    const out=new ImageData(W,H);cutCompose(sm.d.data,A,sov,$('#cutHard').checked,out.data,W,0,0,W-1,H-1);CC.apply(out.data,W,0,0,W-1,H-1);
+    sm.cv.getContext('2d').putImageData(out,0,0);cut.res=sm.cv;cut.pvShown=true;cutBusyUI();cutDraw();
+  }
+  if(CPV.again)cutPreview();
+}
 /* hand frames that still need a matte to idle workers (the one on screen first); without workers, do one now */
 function cutPump(){
   if(cut.modal.hidden||!cut.frames.length)return;
@@ -3983,11 +4053,15 @@ function cutAllReady(){
   if(CW.off||!cutDoCut()){cut.frames.forEach(cutEnsure);return Promise.resolve();}
   return new Promise(res=>{CW.waiters.push(res);cutPump();});
 }
+let cutBusyT=0;
 function cutBusyUI(){
   const b=$('#cutBusy');if(!b)return;
   const n=cut.frames.length,left=cut.frames.filter(F=>!cutReady(F)).length,curNot=n&&!cutReady(cut.frames[cut.fi]);
-  b.hidden=!left;b.textContent=n>1&&left?'計算中… '+(n-left)+' / '+n+' 格':'計算中…';
-  cut.cv.classList.toggle('stale',!!curNot);
+  if(!left){clearTimeout(cutBusyT);cutBusyT=0;b.hidden=true;cut.cv.classList.remove('stale');cut.pvShown=false;return;}
+  b.textContent=n>1?'計算中… '+(n-left)+' / '+n+' 格':'計算中…';
+  /* show the badge / light fade only if the wait gets long; a preview on screen means nothing looks stale */
+  if(!cutBusyT&&b.hidden)cutBusyT=setTimeout(()=>{cutBusyT=0;const still=cut.frames.length&&cut.frames.some(F=>!cutReady(F));if(still){b.hidden=false;const cn=!cutReady(cut.frames[cut.fi]);cut.cv.classList.toggle('stale',cn&&!cut.pvShown);}},400);
+  if(!b.hidden)cut.cv.classList.toggle('stale',!!curNot&&!cut.pvShown);
 }
 function cutWriteF(F,x0,y0,x1,y1){cutCompose(F.src.data,F.autoA,F.ov,$('#cutHard').checked,F.out.data,cut.w,x0,y0,x1,y1);CC.apply(F.out.data,cut.w,x0,y0,x1,y1);}
 /* 「去背」 unticked: keep every pixel (brush edits and colour adjustment still apply) */
@@ -4036,7 +4110,12 @@ function cutRecompute(){
   cutUse(cut.fi);cutPump();cutDraw();
 }
 let cutTimer=0;
-function cutSoon(){cutLabels();clearTimeout(cutTimer);if(cut.frames.length){cut.cv.classList.add('stale');const b=$('#cutBusy');if(b){b.hidden=false;b.textContent='計算中…';}}cutTimer=setTimeout(cutRecompute,60);}
+let cutPvRaf=0;
+function cutSoon(){cutLabels();clearTimeout(cutTimer);
+  cut.sv=(cut.sv||0)+1;   /* settings version: a preview is shown only if nothing changed since it was asked for */
+  if(cut.frames.length){cutGen++;cut.frames.forEach(F=>{F.autoA=null;F.inflight=0;});cwStop();cutBusyUI();
+    if(!cutPvRaf)cutPvRaf=requestAnimationFrame(()=>{cutPvRaf=0;cutPreview();});}
+  cutTimer=setTimeout(cutRecompute,cut.w*cut.h>CPV_MAX*CPV_MAX*1.3?250:90);}   /* big pictures: full result once the hand rests; the preview covers the drag */
 /* read every frame (GIF / APNG / animated WebP) where the browser can; otherwise just the picture */
 const CUT_MT={png:'image/png',apng:'image/png',gif:'image/gif',webp:'image/webp',avif:'image/avif'};
 async function cutLoadFrames(file){
@@ -4125,7 +4204,7 @@ async function openCut0(idx){
     }
   }else{$('#cutSoft').checked=true;$('#cutContig').checked=false;if(cut.bgAuto)cut.keys=[cutGuessBg(fr[0].d.data,cut.w,cut.h)];}
   const anim=nf>1;
-  $('#cutFrames').hidden=!anim;
+  $('#cutFrames').hidden=!anim;$('#cutAnimOpts').hidden=!anim;
   if(anim){$('#cutFs').max=nf-1;$('#cutAFmt').value=(it.cutState&&it.cutState.afmt)||(/\.gif$/i.test(it.origFile?it.origFile.name:it.file.name)?'gif':'apng');cutSetPlay(true);}
   cut.z=1;cutSize();cutClamp();cutLabels();
   $('#cutPos').textContent='去背／調色 — 第 '+(idx+1)+' / '+g.items.length+' 張';
@@ -4135,7 +4214,7 @@ async function openCut0(idx){
   cutRecompute();
   if(anim)cut.tm=setTimeout(cutTick,cut.frames[0].ms);
 }
-function cutClose(){cutGen++;cwStop();CW.waiters=[];cutStopPlay();cut.modal.hidden=true;cut.frames=[];cut.src=cut.out=cut.res=cut.autoA=cut.ov=null;cut.undo=[];cut.redo=[];}
+function cutClose(){cutGen++;cwStop();CW.waiters=[];cut.pvShown=false;cutStopPlay();cut.modal.hidden=true;cut.frames=[];cut.src=cut.out=cut.res=cut.autoA=cut.ov=null;cut.undo=[];cut.redo=[];}
 /* remember brush edits + settings per picture (run-length packed; lives as long as the page is open) */
 function cutPack(ov){
   if(!ov||!ov.some(v=>v))return null;
