@@ -1428,6 +1428,7 @@ body[data-pv="e"] :is(.cstrip canvas,.cwrap,.cpv,.clth,.cmbth,.thumb,.mimg,.lbim
         <label class="check"><input type="checkbox" id="cutMulti"> 吸色時累加多色（點色塊可移除）</label>
         <label class="check"><input type="checkbox" id="cutProt"> 保護主體（會補起線條的小缺口，人物內部一律保留）</label>
         <label class="check"><input type="checkbox" id="cutHard"> 硬邊（不留半透明，適合像素圖或 GIF）</label>
+        <label class="check"><input type="checkbox" id="cutLite"> 省效能模式（拖拉桿時只顯示低解析度預覽，放開手才算完整結果；覺得卡頓再開）</label>
         <button class="btn" id="cutAdvReset" type="button">進階設定還原預設</button>
       </div>
     </details>
@@ -3988,8 +3989,10 @@ function cwDone(w,m){
 const cutReady=F=>!!F.autoA;
 /* ---- quick preview while a slider moves: the frame on screen, shrunk to about 500 px, in its own worker (never cancelled) ---- */
 /* one small picture: computing right here is quicker than starting workers, so do that (like before animation support) */
+/* power-saving switch: a device setting kept in the browser (not per picture) */
+let cutLite=false;try{cutLite=localStorage.getItem('spriteNamerLite')==='1';}catch(_){}
 const CUT_SYNC_PX=6e5,CUT_SYNC_PROT=2.5e5;   /* 「保護主體」 is about 5x slower, so its limit is lower */
-function cutSync(){return CW.off||(cut.frames.length===1&&cut.w*cut.h<=($('#cutProt').checked?CUT_SYNC_PROT:CUT_SYNC_PX));}
+function cutSync(){return CW.off||(!cutLite&&cut.frames.length===1&&cut.w*cut.h<=($('#cutProt').checked?CUT_SYNC_PROT:CUT_SYNC_PX));}
 const CPV_MAX=400;
 function cutSmall(F){
   if(F.small)return F.small;
@@ -4009,7 +4012,7 @@ function cutScaledOpts(o,k){
 const CPV={w:null,busy:false,again:false};
 function cutPreview(){
   if(cutSync()||!cutDoCut()||cut.modal.hidden||!cut.frames.length)return;
-  if(cut.w*cut.h<=CPV_MAX*CPV_MAX*1.3)return;          /* small pictures: the full result is already quick */
+  if(cutLite?Math.max(cut.w,cut.h)<=CPV_MAX:cut.w*cut.h<=CPV_MAX*CPV_MAX*1.3)return;          /* small pictures: the full result is already quick */
   if(CPV.busy){CPV.again=true;return;}
   const F=cut.frames[cut.fi],sm=cutSmall(F);
   try{
@@ -4118,7 +4121,7 @@ function cutSoon(){cutLabels();clearTimeout(cutTimer);
   cut.sv=(cut.sv||0)+1;   /* settings version: a preview is shown only if nothing changed since it was asked for */
   if(cut.frames.length){cutGen++;cut.frames.forEach(F=>{F.autoA=null;F.inflight=0;});cwStop();cutBusyUI();
     if(!cutPvRaf)cutPvRaf=requestAnimationFrame(()=>{cutPvRaf=0;cutPreview();});}
-  cutTimer=setTimeout(cutRecompute,cutSync()?40:cut.w*cut.h>CPV_MAX*CPV_MAX*1.3?250:90);}   /* big pictures: full result once the hand rests; the preview covers the drag */
+  cutTimer=setTimeout(cutRecompute,cutSync()?40:(cutLite||cut.w*cut.h>CPV_MAX*CPV_MAX*1.3)?250:90);}   /* big pictures: full result once the hand rests; the preview covers the drag */
 /* read every frame (GIF / APNG / animated WebP) where the browser can; otherwise just the picture */
 const CUT_MT={png:'image/png',apng:'image/png',gif:'image/gif',webp:'image/webp',avif:'image/avif'};
 async function cutLoadFrames(file){
@@ -4253,6 +4256,8 @@ $('#cutSmart').addEventListener('click',()=>{
   cut.msg.textContent='已從四周取樣 '+r.keys.length+' 種背景色，並勾選「只去外圍相連的背景」。還有殘留的顏色，可以用「吸取背景色」再點。';
 });
 $('#cutClrSeed').addEventListener('click',()=>{cut.seeds=[];cutSoon();});
+$('#cutLite').checked=cutLite;
+$('#cutLite').addEventListener('change',e=>{cutLite=e.target.checked;try{localStorage.setItem('spriteNamerLite',cutLite?'1':'0');}catch(_){}cutSoon();});
 $('#cutAdvReset').addEventListener('click',()=>{CUT_ADV.forEach(([id,d])=>cutSet(id,d));cut.seeds=[];cutSoon();});
 document.querySelectorAll('input[name="cutTool"]').forEach(r=>r.addEventListener('change',()=>{
   cut.tool=document.querySelector('input[name="cutTool"]:checked').value;
@@ -4489,6 +4494,7 @@ PJ_RE.push([/^去背／調色 — 第 (\d+) \/ (\d+) 張$/,'Matting — Specimen
  [/^已從四周取樣 (\d+) 種背景色[\s\S]*$/,'κ estimated from the periphery (k = $1); boundary-connected fill enabled.'],[/^處理中… (\d+) \/ (\d+)$/,'Processing $1 / $2…']);
 /* colour-adjustment wording for the two PRO MAX styles */
 (function(pm,pj){for(var k in pm)if(!PM_MAP.hasOwnProperty(k))PM_MAP[k]=pm[k];for(var k2 in pj)if(!PJ_MAP.hasOwnProperty(k2))PJ_MAP[k2]=pj[k2];})({"色彩調整": "color", "RGB 曲線": "curves.rgb", "色相／飽和度": "hsl", "色相曲線": "curves.hue", "漸層對應": "gradientMap", "四種可以同時啟用，依序套用：RGB 曲線 → 色相／飽和度 → 色相曲線 → 漸層對應。只改顏色，不改透明度。": "// pipeline: curves.rgb → hsl → curves.hue → gradientMap; α untouched", "啟用": "enabled", "全部": "RGB", "紅": "R", "綠": "G", "藍": "B", "預設…": "preset…", "增加對比": "CONTRAST", "變亮": "LIGHTEN", "變暗": "DARKEN", "負片": "INVERT", "重設": "reset", "橫軸＝原本亮度，縱軸＝調整後亮度。點空白處新增控制點，拖曳調整，快速點兩下刪除。": "// x = in, y = out; click ⇒ points.push(); dblclick ⇒ points.splice()", "色相": "hue", "飽和度": "saturation", "明度": "lightness", "色相＝整張圖的顏色一起轉動；飽和度調到 -100 會變灰階。": "// hue: rotate(∀ px); saturation = -100 ⇒ grayscale", "藍 → 紅": "BLUE → RED", "綠 → 黃": "GREEN → YELLOW", "黃 → 綠": "YELLOW → GREEN", "藍 → 綠": "BLUE → GREEN", "橫軸＝原本的顏色，縱軸＝變成的顏色。把某一段往上或往下拉，只有那個顏色會換掉，其他顏色不動。": "// x = hue.in, y = hue.out; drag a segment ⇒ remap only that hue", "冷暖": "COOL_WARM", "復古棕": "SEPIA", "火焰": "FIRE", "青橙": "TEAL_ORANGE", "黑白": "MONO", "＋ 色標": "stops.push", "強度": "mix", "依每個像素的亮度，從左（暗）到右（亮）換成漸層上的顏色。": "// out = lerp(px, gradient[luma(px)], mix)", "色彩調整全部重設": "color.reset", "啟用去背（取消就只調色）": "cutout.enabled"},{"色彩調整": "Colour Correction (Appendix B)", "RGB 曲線": "Tone curves", "色相／飽和度": "HSL adjustment", "色相曲線": "Hue remapping", "漸層對應": "Gradient mapping", "四種可以同時啟用，依序套用：RGB 曲線 → 色相／飽和度 → 色相曲線 → 漸層對應。只改顏色，不改透明度。": "The four operators may be combined and are applied in the order listed; opacity is unaffected.", "啟用": "Enabled", "全部": "Composite", "紅": "R", "綠": "G", "藍": "B", "預設…": "Preset…", "增加對比": "Contrast enhancement", "變亮": "Brighten", "變暗": "Darken", "負片": "Inversion", "重設": "Reset", "橫軸＝原本亮度，縱軸＝調整後亮度。點空白處新增控制點，拖曳調整，快速點兩下刪除。": "Abscissa: input luminance; ordinate: output luminance. Click to add a control point; double-click to remove.", "色相": "Hue θ", "飽和度": "Saturation S", "明度": "Lightness L", "色相＝整張圖的顏色一起轉動；飽和度調到 -100 會變灰階。": "θ rotates every hue uniformly; S = −100 yields greyscale.", "藍 → 紅": "Blue → red", "綠 → 黃": "Green → yellow", "黃 → 綠": "Yellow → green", "藍 → 綠": "Blue → green", "橫軸＝原本的顏色，縱軸＝變成的顏色。把某一段往上或往下拉，只有那個顏色會換掉，其他顏色不動。": "Abscissa: input hue; ordinate: output hue. Displacing a segment remaps that hue only.", "冷暖": "Cool–warm", "復古棕": "Sepia", "火焰": "Fire", "青橙": "Teal–orange", "黑白": "Monochrome", "＋ 色標": "Add stop", "強度": "Mixing ratio", "依每個像素的亮度，從左（暗）到右（亮）換成漸層上的顏色。": "Each pixel is mapped by luminance onto the gradient (dark → light).", "色彩調整全部重設": "Reset colour correction", "啟用去背（取消就只調色）": "Matting enabled (otherwise colour only)"});
+(function(pm,pj){for(var k in pm)if(!PM_MAP.hasOwnProperty(k))PM_MAP[k]=pm[k];for(var k2 in pj)if(!PJ_MAP.hasOwnProperty(k2))PJ_MAP[k2]=pj[k2];})({"省效能模式（拖拉桿時只顯示低解析度預覽，放開手才算完整結果；覺得卡頓再開）": "lowPower"},{"省效能模式（拖拉桿時只顯示低解析度預覽，放開手才算完整結果；覺得卡頓再開）": "Low-power mode (draft preview while dragging; full quality on release)"});
 PM_RE.push([/^（已啟用 (\d+) 種）$/,'// $1 active']);
 PJ_RE.push([/^（已啟用 (\d+) 種）$/,'($1 operators active)']);
 var pmStyle='';
